@@ -8,95 +8,28 @@ Master document for Jason's personal website ("Stack"). Each section below is on
 
 ## Nutrition Stack
 
-Daily pattern: 2x beef rice bowls/day (6x/week), 1 breakfast/day (3 large organic brown eggs from Costco and overnight oats with rolled oats, Chobani yogurt, and blueberries), 3 more eggs with dinner, coconut water, black coffee, supplements.
+Daily breakfast: 3 large organic brown eggs, overnight oats with 1/2 cup dry rolled oats (estimated), 6 oz Chobani non-fat Greek yogurt and 1/3 pint frozen blueberries, plus black coffee. Daily drinks and supplements: 1 L coconut water, Thorne Super EPA, 5g creatine, and 2 Magwell capsules.
 
-### Foods & Ingredients
+### Weekly rotation
 
-#### 5.7 lbs of 90/10 ground beef from Wegmans
-`
-Serving Size 3 oz cooked (84 g)
-Calories 170 | Total Fat 9 g (Sat 3.5 g, Trans 0 g) | Cholesterol 70 mg | Sodium 65 mg
-Total Carb 0 g (Fiber 0 g, Sugar 0 g) | Protein 21 g
-Vitamin D 0 | Calcium 0 | Iron 15% DV | Potassium 0 | Vitamin C 0
-`
+- **3 beef days:** two beef rice bowls and 3 dinner eggs.
+- **2 steak days:** one Costco ribeye, one avocado and 3 dinner eggs.
+- **2 salmon days:** 8 oz salmon, rice and mixed vegetables; no dinner eggs.
 
-#### 3/4 bag of mixed vegetables
-`
-About 21 servings per container. Serving Size 3/4 cup (85 g)
-Calories 50 | Total Fat 0 g | Cholesterol 0 mg | Sodium 30 mg
-Total Carb 10 g (Fiber 3 g, Sugar 3 g) | Protein 2 g
-Calcium 20 mg | Iron 0.6 mg | Potassium 150 mg
-`
+Each beef bowl retains the existing estimate: 923 calories, 62g protein, 49.1g fat, 58.6g carbs and ~$5.01. The original beef estimate has an unresolved raw-versus-cooked weight. Steak assumes ~10.7 oz raw, inferred from ~$10 per steak and $14.99/lb. Salmon assumes 8 oz raw farmed Atlantic, 1 cup cooked rice and 1 cup vegetables. No unlisted cooking oil or sauces are added.
 
-#### Breakfast: 3 large organic brown eggs from Costco and overnight oats
-- Rolled oats: estimated 1/2 cup dry (40g) — 150 Cal | 3g Fat | 27g Carbs | 4g Fiber | 5g Protein.
-- Overnight oats also include:
-- Chobani Non-Fat Plain Greek: 90 Cal | 0g Fat | 6g Carbs | 15g Protein
-- Frozen blueberries, 1/3 pint (~99g), USDA: ~51 Cal | 0.6g Fat | 12g Carbs | 4g Fiber | 8g Sugar | 0.4g Protein
+### Estimated totals
 
-#### Dinner eggs
-- 3 large organic brown eggs from Costco, with dinner (estimated 210 Cal | 15g Fat | 18g Protein).
+| Day | Calories | Protein | Fat | Carbs | Cost |
+|---|---:|---:|---:|---:|---:|
+| Beef (3 days) | ~2,689 | ~180 g | ~133 g | ~194 g | ~$17.42 |
+| Ribeye (2 days) | ~1,871 | ~116 g | ~117 g | ~90 g | ~$18.74 |
+| Salmon (2 days) | ~1,352 | ~91 g | ~51 g | ~129 g | ~$12.60 |
+| **Weighted daily average** | **~2,073** | **~137 g** | **~105 g** | **~146 g** | **~$16.42** |
 
-#### 1 whole avocado/day (1/2 in each beef rice bowl, 2x/day)
-Medium Hass avocado, whole (USDA/Harvard): 240 Cal | 22g Fat (Sat 3g) | 13g Carbs | 10g Fiber | 0.4g Sugar | 3g Protein | 11mg Sodium | 690mg Potassium | 39mg Magnesium
+Estimated weekly cost is **~$114.93**, or **~$498/month** (52 weeks / 12). Each day includes breakfast, drinks and supplements. Assumed prices: $10 per ribeye (Jason's estimate), salmon $10.99/lb, eggs $7.39/24, oats $7.89/10 lb. Other costs are carried forward. Figures are approximate, and actual weight, cooking losses, prices and unlisted foods can change totals.
 
-#### 1 cup cooked jasmine rice per meal (2 cups/day)
-USDA: 181 Cal | 39g Carbs | 4g Protein | 1g Fat | 1g Fiber | 2mg Sodium
-
-#### 1 tbsp olive oil per beef bowl — Bryan Johnson's Blueprint "Snake Oil" (2 tbsp/day)
-High-polyphenol EVOO, per 15ml (1 tbsp): 120 Cal | 14g Fat (~2g sat, ~10g mono, ~1.5g poly) | 0g Carbs | 0g Protein
-
-#### 1 Bottle of Kirkland Organic Coconut Water (1L/day)
-4 servings per container, 8fl oz each:
-Calories 30 | Sodium 60mg | Carb 8g | Sugars 5g | Calcium 29mg | Potassium 470mg | Phosphorus 24mg | Magnesium 24mg
-
-#### 1 serving black coffee — Folgers Classic Roast (Costco, 43.5oz)
-Black brewed, ~8 fl oz: ~2 Cal | 0g Fat | 0g Carbs | 0g Protein | ~95mg caffeine | ~116mg potassium | ~7mg magnesium
-
-### Supplement Stack
-- **Thorne Super EPA (fish oil)** — 1 softgel/day: EPA 425mg | DHA 270mg | Total Omega-3 813mg | 10 Cal | 1g Fat
-  Cost: $41 / 90 softgels → **~$0.46/softgel** (~$0.46/day)
-- **Thorne Creatine** — 5g/day, 1 scoop (powder, not a pill) (note: written as "5mg" but Thorne's scoop is 5g — the correct/effective dose)
-  Cost: ~$40 / 90 scoops → **~$0.44/scoop** (~$0.44/day)
-- **Magwell (Magnesium w/ Zinc + Vitamin D3)** — 1 serving (2 capsules)/day: Magnesium 225mg | Vitamin D3 1000 IU (25mcg) | Zinc 7.5mg
-  Cost: $26 / 120 capsules → **~$0.22/capsule** (~$0.43/day for the 2-capsule serving)
-- **Sun exposure** — outside daily; summer in Boston (~42°N) → adequate skin vitamin D synthesis May–Sept (free)
-
-**Supplement cost total: ~$1.33/day (~$9.29/week, ~$40/month)**
-
-### Estimated Daily Totals
-
-Based on the prior estimates plus 6 eggs and 1/2 cup (40g) dry rolled oats. Two bowls are included. Eggs are counted without cooking oil or other additions.
-
-| Nutrient | Estimated daily total |
-|---|---:|
-| Calories | ~2,688 |
-| Protein | ~180 g |
-| Fat | ~133 g |
-| Saturated fat | ~34 g |
-| Carbs | ~194 g |
-| Fiber | ~28 g |
-| Cholesterol | ~1,469 mg |
-| Sodium | ~1,087 mg |
-
-Other micronutrients and the prior nutrition review have not been recalculated. Totals use the original estimates for the rest of the diet, which may be incomplete.
-
-### Estimated Cost
-
-| Item | Daily estimate |
-|---|---:|
-| Two beef rice bowls | $10.02 |
-| Yogurt and blueberries | $1.56 |
-| Oats, 40g | ~$0.07 |
-| Organic eggs, 6 | ~$1.85 |
-| Coconut water | $2.52 |
-| Coffee | $0.07 |
-| Supplements | $1.33 |
-| **Day with two bowls** | **~$17.42** |
-| **Week (bowls six days)** | **~$111.90** |
-| **Month (52 weeks / 12)** | **~$485** |
-
-Assumes eggs at $7.39 per 24 and oats at $7.89 per 10 lb; prices vary by store and date. Other prices are carried forward. The weekly estimate assumes everything other than bowls is consumed daily. Sources: [egg estimate](https://app.warehouserunner.com/costco/427381-kirkland-signature-organic-cage-free-eggs-2-dozen-grade-aa), [oat estimate](https://app.warehouserunner.com/costco/1736339-ks-rolled-oats-whole-grain-10-lb), [Costco rolled oats nutrition](https://www.costco.com/p/-/quaker-oats-old-fashioned-rolled-oats-10-lbs/100381521).
+Sources: [ribeye price](https://app.warehouserunner.com/costco/33666-beef-ribeye-steak-boneless-per-lb), [USDA-sourced ribeye nutrition](https://getfoodfacts.com/food/beef-ribeye-steak-boneless-choice-raw-2646172), [salmon price](https://app.warehouserunner.com/costco/31668-fresh-atlantic-salmon-fillet-farm-raised-per-lb), [USDA-sourced salmon nutrition](https://www.medyzen.in/nutrition/salmon-atlantic-farmed-raw), [eggs](https://app.warehouserunner.com/costco/427381-kirkland-signature-organic-cage-free-eggs-2-dozen-grade-aa), [oats](https://app.warehouserunner.com/costco/1736339-ks-rolled-oats-whole-grain-10-lb).
 
 ---
 

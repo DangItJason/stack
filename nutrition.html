@@ -15,18 +15,23 @@
   th, td { border:1px solid #000000; padding:3px 8px; text-align:left; font-size:15px; }
   td.n, th.n { text-align:right; }
   tr.total td { font-weight:bold; }
+  .meal .n { white-space:nowrap; }
+  .meal th:last-child, .meal td:last-child { font-variant-numeric:tabular-nums; }
   details { margin:14px 0; }
   summary { font-weight:bold; cursor:pointer; }
   .servings td { vertical-align:top; }
   .servings td:nth-child(4) { overflow-wrap:anywhere; }
   p.small { font-size:14px; color:#555555; }
+  @media (max-width: 530px) {
+    .meal th, .meal td { padding:4px 3px; font-size:14px; }
+  }
   @media (max-width: 480px) {
     body { padding:0 10px; }
     th, td { padding:4px 3px; font-size:14px; }
     td.n { white-space:nowrap; }
   }
   @media (max-width: 359px) {
-    th, td { padding:4px 2px; font-size:13px; }
+    th, td, .meal th, .meal td { padding:4px 2px; font-size:13px; }
   }
 </style>
 </head>
@@ -44,7 +49,7 @@
 <tr><td>2 days</td><td>Salmon</td><td>Salmon</td></tr>
 <tr class="total"><td>Weekly cost</td><td>$133.73</td><td>$142.67</td></tr>
 </table>
-<p>I eat the same breakfast every day. Dinner includes 3 extra eggs on beef, chicken and ribeye days.</p>
+<p>Breakfast, drinks and supplements stay the same every day.</p>
 
 <h2>Estimated daily nutrition and cost</h2>
 <table aria-label="Estimated daily nutrition and cost">
@@ -60,14 +65,14 @@
 <hr>
 <h2>Breakfast</h2>
 <p>I mix the oats, yogurt and blueberries the night before. Morning coffee is listed under drinks.</p>
-<table aria-label="Breakfast without coffee">
-<tr><th>Ingredient</th><th>Amount</th><th class="n">Cal</th><th class="n">Protein</th><th class="n">Fat</th><th class="n">Carbs</th></tr>
-<tr><td>Costco organic brown eggs</td><td>3 large</td><td class="n">210</td><td class="n">18 g</td><td class="n">15 g</td><td class="n">0 g</td></tr>
-<tr><td>Rolled oats</td><td>1/2 cup dry (~40 g)</td><td class="n">150</td><td class="n">5 g</td><td class="n">3 g</td><td class="n">27 g</td></tr>
-<tr><td>Chobani non-fat Greek yogurt</td><td>6 oz</td><td class="n">90</td><td class="n">15 g</td><td class="n">0 g</td><td class="n">6 g</td></tr>
-<tr><td>Frozen blueberries</td><td>1/3 pint (~99 g)</td><td class="n">51</td><td class="n">0.4 g</td><td class="n">0.6 g</td><td class="n">12 g</td></tr>
-<tr><td>Navel orange</td><td>1 medium (~140 g peeled)</td><td class="n">69</td><td class="n">1.3 g</td><td class="n">0.2 g</td><td class="n">17.6 g</td></tr>
-<tr class="total"><td colspan="2">Breakfast (~$3.10)</td><td class="n">570</td><td class="n">39.7 g</td><td class="n">18.8 g</td><td class="n">62.6 g</td></tr>
+<table class="meal" aria-label="Breakfast without coffee">
+<tr><th>Ingredient</th><th>Amount</th><th class="n">Cal</th><th class="n">Protein</th><th class="n">Fat</th><th class="n">Carbs</th><th class="n">Cost</th></tr>
+<tr><td>Costco organic brown eggs</td><td>3 large</td><td class="n">210</td><td class="n">18 g</td><td class="n">15 g</td><td class="n">0 g</td><td class="n">$0.92</td></tr>
+<tr><td>Rolled oats</td><td>1/2 cup dry (~40&nbsp;g)</td><td class="n">150</td><td class="n">5 g</td><td class="n">3 g</td><td class="n">27 g</td><td class="n">$0.07</td></tr>
+<tr><td>Chobani non-fat Greek yogurt</td><td>6 oz</td><td class="n">90</td><td class="n">15 g</td><td class="n">0 g</td><td class="n">6 g</td><td class="n">$1.13</td></tr>
+<tr><td>Frozen blueberries</td><td>1/3 pint (~99&nbsp;g)</td><td class="n">51</td><td class="n">0.4 g</td><td class="n">0.6 g</td><td class="n">12 g</td><td class="n">$0.43</td></tr>
+<tr><td>Navel orange</td><td>1 medium (~140&nbsp;g peeled)</td><td class="n">69</td><td class="n">1.3 g</td><td class="n">0.2 g</td><td class="n">17.6 g</td><td class="n">$0.55</td></tr>
+<tr class="total"><td colspan="2">Breakfast</td><td class="n">570</td><td class="n">39.7 g</td><td class="n">18.8 g</td><td class="n">62.6 g</td><td class="n">$3.10</td></tr>
 </table>
 
 <h2>Drinks and supplements</h2>
@@ -83,58 +88,62 @@
 
 <hr>
 <h2>Lunch and dinner</h2>
-<p>Each bowl is one serving. I count the dinner eggs separately.</p>
+<p>The bowl and ribeye dinner totals include 3 eggs. Salmon costs the same at lunch and dinner.</p>
 
 <h3>Beef rice bowl</h3>
-<table aria-label="Beef rice bowl">
-<tr><th>Ingredient</th><th>Per bowl</th><th class="n">Cal</th><th class="n">Protein</th><th class="n">Fat</th><th class="n">Carbs</th></tr>
-<tr><td>90/10 ground beef</td><td>~7.6 oz (215 g)</td><td class="n">436</td><td class="n">53.9 g</td><td class="n">23.1 g</td><td class="n">0 g</td></tr>
-<tr><td>Jasmine rice</td><td>1 cup cooked</td><td class="n">181</td><td class="n">4 g</td><td class="n">1 g</td><td class="n">39 g</td></tr>
-<tr><td>Mixed vegetables</td><td>1 cup (112&nbsp;g)</td><td class="n">66</td><td class="n">2.6 g</td><td class="n">0 g</td><td class="n">13.1 g</td></tr>
-<tr><td>Avocado</td><td>1/2</td><td class="n">120</td><td class="n">1.5 g</td><td class="n">11 g</td><td class="n">6.5 g</td></tr>
-<tr><td>Olive oil</td><td>1 tbsp</td><td class="n">120</td><td class="n">0 g</td><td class="n">14 g</td><td class="n">0 g</td></tr>
-<tr class="total"><td colspan="2">Per bowl (~$5.01)</td><td class="n">923</td><td class="n">62 g</td><td class="n">49.1 g</td><td class="n">58.6 g</td></tr>
+<table class="meal" aria-label="Beef rice bowl">
+<tr><th>Ingredient</th><th>Amount</th><th class="n">Cal</th><th class="n">Protein</th><th class="n">Fat</th><th class="n">Carbs</th><th class="n">Cost</th></tr>
+<tr><td>90/10 ground beef</td><td>~7.6 oz (215 g)</td><td class="n">436</td><td class="n">53.9 g</td><td class="n">23.1 g</td><td class="n">0 g</td><td class="n">$3.00</td></tr>
+<tr><td>Jasmine rice</td><td>1 cup cooked</td><td class="n">181</td><td class="n">4 g</td><td class="n">1 g</td><td class="n">39 g</td><td class="n">$0.13</td></tr>
+<tr><td>Mixed vegetables</td><td>1 cup (112&nbsp;g)</td><td class="n">66</td><td class="n">2.6 g</td><td class="n">0 g</td><td class="n">13.1 g</td><td class="n">$0.50</td></tr>
+<tr><td>Avocado</td><td>1/2</td><td class="n">120</td><td class="n">1.5 g</td><td class="n">11 g</td><td class="n">6.5 g</td><td class="n">$0.67</td></tr>
+<tr><td>Olive oil</td><td>1 tbsp</td><td class="n">120</td><td class="n">0 g</td><td class="n">14 g</td><td class="n">0 g</td><td class="n">$0.71</td></tr>
+<tr><td>Eggs</td><td>3 large at dinner</td><td class="n">210</td><td class="n">18 g</td><td class="n">15 g</td><td class="n">0 g</td><td class="n">$0.93</td></tr>
+<tr class="total"><td colspan="2">Lunch</td><td class="n">923</td><td class="n">62 g</td><td class="n">49.1 g</td><td class="n">58.6 g</td><td class="n">$5.01</td></tr>
+<tr class="total"><td colspan="2">Dinner</td><td class="n">1,133</td><td class="n">80 g</td><td class="n">64.1 g</td><td class="n">58.6 g</td><td class="n">$5.94</td></tr>
 </table>
 
 <h3>Chicken thigh rice bowl</h3>
 <p>I use 12 bone-in, skin-on thighs from Whole Foods in week 2, four per chicken day.</p>
-<table aria-label="Chicken thigh rice bowl">
-<tr><th>Ingredient</th><th>Per bowl</th><th class="n">Cal</th><th class="n">Protein</th><th class="n">Fat</th><th class="n">Carbs</th></tr>
-<tr><td>Chicken thighs</td><td>2 (~12 oz raw, bone-in)</td><td class="n">410</td><td class="n">41.1 g</td><td class="n">26 g</td><td class="n">0 g</td></tr>
-<tr><td>Jasmine rice</td><td>1 cup cooked</td><td class="n">181</td><td class="n">4 g</td><td class="n">1 g</td><td class="n">39 g</td></tr>
-<tr><td>Mixed vegetables</td><td>1 cup (112&nbsp;g)</td><td class="n">66</td><td class="n">2.6 g</td><td class="n">0 g</td><td class="n">13.1 g</td></tr>
-<tr><td>Avocado</td><td>1/2</td><td class="n">120</td><td class="n">1.5 g</td><td class="n">11 g</td><td class="n">6.5 g</td></tr>
-<tr><td>Olive oil</td><td>1 tbsp</td><td class="n">120</td><td class="n">0 g</td><td class="n">14 g</td><td class="n">0 g</td></tr>
-<tr class="total"><td colspan="2">Per bowl (~$6.50)</td><td class="n">897</td><td class="n">49.2 g</td><td class="n">52 g</td><td class="n">58.6 g</td></tr>
+<table class="meal" aria-label="Chicken thigh rice bowl">
+<tr><th>Ingredient</th><th>Amount</th><th class="n">Cal</th><th class="n">Protein</th><th class="n">Fat</th><th class="n">Carbs</th><th class="n">Cost</th></tr>
+<tr><td>Chicken thighs</td><td>2 (~12 oz raw, bone-in)</td><td class="n">410</td><td class="n">41.1 g</td><td class="n">26 g</td><td class="n">0 g</td><td class="n">$4.49</td></tr>
+<tr><td>Jasmine rice</td><td>1 cup cooked</td><td class="n">181</td><td class="n">4 g</td><td class="n">1 g</td><td class="n">39 g</td><td class="n">$0.13</td></tr>
+<tr><td>Mixed vegetables</td><td>1 cup (112&nbsp;g)</td><td class="n">66</td><td class="n">2.6 g</td><td class="n">0 g</td><td class="n">13.1 g</td><td class="n">$0.50</td></tr>
+<tr><td>Avocado</td><td>1/2</td><td class="n">120</td><td class="n">1.5 g</td><td class="n">11 g</td><td class="n">6.5 g</td><td class="n">$0.67</td></tr>
+<tr><td>Olive oil</td><td>1 tbsp</td><td class="n">120</td><td class="n">0 g</td><td class="n">14 g</td><td class="n">0 g</td><td class="n">$0.71</td></tr>
+<tr><td>Eggs</td><td>3 large at dinner</td><td class="n">210</td><td class="n">18 g</td><td class="n">15 g</td><td class="n">0 g</td><td class="n">$0.93</td></tr>
+<tr class="total"><td colspan="2">Lunch</td><td class="n">897</td><td class="n">49.2 g</td><td class="n">52 g</td><td class="n">58.6 g</td><td class="n">$6.50</td></tr>
+<tr class="total"><td colspan="2">Dinner</td><td class="n">1,107</td><td class="n">67.2 g</td><td class="n">67 g</td><td class="n">58.6 g</td><td class="n">$7.43</td></tr>
 </table>
 <p class="small">I estimate 6 oz per thigh at $5.99/lb for Bell &amp; Evans. The bones count toward the price. Nutrition is based on about 177 g of roasted meat and skin, or 52% of the raw weight.</p>
 
 <h3>Ribeye</h3>
-<table aria-label="Ribeye lunch and dinner">
-<tr><th>Ingredient</th><th>Amount</th><th class="n">Cal</th><th class="n">Protein</th><th class="n">Fat</th><th class="n">Carbs</th></tr>
-<tr><td>Costco ribeye</td><td>1 per meal (~10.7 oz raw)</td><td class="n">788</td><td class="n">57 g</td><td class="n">61 g</td><td class="n">0 g</td></tr>
-<tr><td>Avocado</td><td>1 at dinner</td><td class="n">240</td><td class="n">3 g</td><td class="n">22 g</td><td class="n">13 g</td></tr>
-<tr><td>Eggs</td><td>3 large at dinner</td><td class="n">210</td><td class="n">18 g</td><td class="n">15 g</td><td class="n">0 g</td></tr>
-<tr class="total"><td colspan="2">Lunch (~$10.00)</td><td class="n">788</td><td class="n">57 g</td><td class="n">61 g</td><td class="n">0 g</td></tr>
-<tr class="total"><td colspan="2">Dinner (~$12.27)</td><td class="n">1,238</td><td class="n">78 g</td><td class="n">98 g</td><td class="n">13 g</td></tr>
+<table class="meal" aria-label="Ribeye lunch and dinner">
+<tr><th>Ingredient</th><th>Amount</th><th class="n">Cal</th><th class="n">Protein</th><th class="n">Fat</th><th class="n">Carbs</th><th class="n">Cost</th></tr>
+<tr><td>Costco ribeye</td><td>1 per meal (~10.7 oz raw)</td><td class="n">788</td><td class="n">57 g</td><td class="n">61 g</td><td class="n">0 g</td><td class="n">$10.00</td></tr>
+<tr><td>Avocado</td><td>1 at dinner</td><td class="n">240</td><td class="n">3 g</td><td class="n">22 g</td><td class="n">13 g</td><td class="n">$1.34</td></tr>
+<tr><td>Eggs</td><td>3 large at dinner</td><td class="n">210</td><td class="n">18 g</td><td class="n">15 g</td><td class="n">0 g</td><td class="n">$0.93</td></tr>
+<tr class="total"><td colspan="2">Lunch</td><td class="n">788</td><td class="n">57 g</td><td class="n">61 g</td><td class="n">0 g</td><td class="n">$10.00</td></tr>
+<tr class="total"><td colspan="2">Dinner</td><td class="n">1,238</td><td class="n">78 g</td><td class="n">98 g</td><td class="n">13 g</td><td class="n">$12.27</td></tr>
 </table>
 
 <h3>Salmon</h3>
-<table aria-label="Salmon meal">
-<tr><th>Ingredient</th><th>Per meal</th><th class="n">Cal</th><th class="n">Protein</th><th class="n">Fat</th><th class="n">Carbs</th></tr>
-<tr><td>Farmed Atlantic salmon</td><td>8 oz raw</td><td class="n">472</td><td class="n">46 g</td><td class="n">30 g</td><td class="n">0 g</td></tr>
-<tr><td>Jasmine rice</td><td>1 cup cooked</td><td class="n">181</td><td class="n">4 g</td><td class="n">1 g</td><td class="n">39 g</td></tr>
-<tr><td>Mixed vegetables</td><td>1 cup (112&nbsp;g)</td><td class="n">66</td><td class="n">3 g</td><td class="n">0 g</td><td class="n">13 g</td></tr>
-<tr><td>Baked sweet potatoes</td><td>2 medium</td><td class="n">205</td><td class="n">5 g</td><td class="n">0 g</td><td class="n">47 g</td></tr>
-<tr class="total"><td colspan="2">Per meal (~$6.63)</td><td class="n">924</td><td class="n">58 g</td><td class="n">31 g</td><td class="n">99 g</td></tr>
+<table class="meal" aria-label="Salmon meal">
+<tr><th>Ingredient</th><th>Per meal</th><th class="n">Cal</th><th class="n">Protein</th><th class="n">Fat</th><th class="n">Carbs</th><th class="n">Cost</th></tr>
+<tr><td>Farmed Atlantic salmon</td><td>8 oz raw</td><td class="n">472</td><td class="n">46 g</td><td class="n">30 g</td><td class="n">0 g</td><td class="n">$5.50</td></tr>
+<tr><td>Jasmine rice</td><td>1 cup cooked</td><td class="n">181</td><td class="n">4 g</td><td class="n">1 g</td><td class="n">39 g</td><td class="n">$0.13</td></tr>
+<tr><td>Mixed vegetables</td><td>1 cup (112&nbsp;g)</td><td class="n">66</td><td class="n">3 g</td><td class="n">0 g</td><td class="n">13 g</td><td class="n">$0.50</td></tr>
+<tr><td>Baked sweet potatoes</td><td>2 medium</td><td class="n">205</td><td class="n">5 g</td><td class="n">0 g</td><td class="n">47 g</td><td class="n">$0.50</td></tr>
+<tr class="total"><td colspan="2">Per meal</td><td class="n">924</td><td class="n">58 g</td><td class="n">31 g</td><td class="n">99 g</td><td class="n">$6.63</td></tr>
 </table>
 <p class="small">I bake 8 sweet potatoes a week. Each pair adds about 7.5 g of fiber. This table shows macros rounded to whole grams.</p>
 
 <hr>
 <details>
 <summary>How I estimate portions and costs</summary>
-<p class="small">Breakfast costs about $3.10, including $0.55 for the orange. Coffee and supplements bring the daily base to $4.26. Three dinner eggs add about $0.93.</p>
-<p class="small">Rice ($0.13), vegetables ($0.50), half an avocado ($0.67) and olive oil ($0.71) cost $2.01 per bowl. Beef adds $3.00 and chicken adds $4.49. The beef weight is an estimate and may refer to raw or cooked meat.</p>
+<p class="small">Six eggs cost about $1.85. I split that between breakfast ($0.92) and dinner ($0.93) to account for rounding.</p>
+<p class="small">I estimate $6 for 32 oz of yogurt and $7.79 for a 4 lb bag of frozen blueberries. A $36 pack of beef makes 12 bowls. I haven’t confirmed whether the 215 g serving was weighed raw or cooked.</p>
 <p class="small">I estimate each ribeye at $10, or about 10.7 oz raw at $14.99/lb. Salmon costs $10.99/lb. Two sweet potatoes cost about $0.50 at $5.66 for 6.5 lb.</p>
 <p class="small">Eggs cost $7.39 for 24 and oats cost $7.89 for 10 lb. Coffee costs $22.99 for about 340 cups. I estimate $41 for 90 fish oil softgels, $40 for 90 scoops of creatine and $29.99 for 160 D3 + K2 softgels.</p>
 <p class="small">I average 3 beef days, 3 chicken days, 4 ribeye days and 4 salmon days before rounding. Monthly cost uses 52 weeks divided by 12. Totals exclude unlisted oils, sauces and snacks.</p>

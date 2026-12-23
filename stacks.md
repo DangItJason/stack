@@ -31,9 +31,16 @@ The two-week rotation costs about **$276.40**, or **$138.20 a week** and **$599 
 
 ### Breakfast
 
-I have 3 large Costco organic brown eggs, one medium navel orange (~140 g peeled) and overnight oats. I combine 1/2 cup of dry rolled oats (~40 g), 6 oz of Chobani nonfat Greek yogurt and 1/3 pint of frozen blueberries (~99 g).
+I mix the oats, yogurt and blueberries the night before. Morning coffee is listed under drinks.
 
-**Breakfast** · 570 calories · 39.7 g protein · 18.8 g fat · 62.6 g carbs · $3.10
+| Ingredient | Amount | Cal | Protein | Fat | Carbs | Cost |
+|---|---|---:|---:|---:|---:|---:|
+| Costco organic brown eggs | 3 large | 210 | 18 g | 15 g | 0 g | $0.92 |
+| Rolled oats | 1/2 cup dry (~40 g) | 150 | 5 g | 3 g | 27 g | $0.07 |
+| Chobani non-fat Greek yogurt | 6 oz | 90 | 15 g | 0 g | 6 g | $1.13 |
+| Frozen blueberries | 1/3 pint (~99 g) | 51 | 0.4 g | 0.6 g | 12 g | $0.43 |
+| Navel orange | 1 medium (~140 g peeled) | 69 | 1.3 g | 0.2 g | 17.6 g | $0.55 |
+| **Breakfast** |  | **570** | **39.7 g** | **18.8 g** | **62.6 g** | **$3.10** |
 
 ### Drinks and supplements
 
@@ -49,21 +56,65 @@ I assume one D3 + K2 softgel daily. I count calories and macros omitted from sup
 
 ### Lunch and dinner
 
-Each rice bowl has 1 cup of cooked jasmine rice, 1 cup of mixed vegetables (112 g), half an avocado and 1 tbsp of olive oil. Eggs are separate.
+The bowl and ribeye dinner totals include 3 eggs. Salmon costs the same at lunch and dinner.
 
-- **Beef bowl** · 7.6 oz (215 g) of 90/10 ground beef. Each bowl has 923 calories, 62 g protein, 49.1 g fat and 58.6 g carbs. It costs about $5.01.
-- **Chicken bowl** · 2 bone-in, skin-on thighs from Whole Foods. Each bowl has 897 calories, 49.2 g protein, 52 g fat and 58.6 g carbs. It costs about $6.50. I use 4 thighs per chicken day and 12 in week 2.
-- **Ribeye lunch** · 1 Costco ribeye. About 788 calories, 57 g protein, 61 g fat, 0 g carbs and $10.00.
-- **Ribeye dinner** · 1 ribeye, 1 avocado and 3 eggs. About 1,238 calories, 78 g protein, 98 g fat, 13 g carbs and $12.27.
-- **Salmon** · 8 oz of raw farmed Atlantic salmon, 1 cup each of cooked jasmine rice and mixed vegetables, and 2 medium baked sweet potatoes. Each meal has 924 calories, 58 g protein, 31 g fat and 99 g carbs. It costs about $6.63. The potatoes add 7.5 g of fiber per meal.
+#### Beef rice bowl
+
+| Ingredient | Amount | Cal | Protein | Fat | Carbs | Cost |
+|---|---|---:|---:|---:|---:|---:|
+| 90/10 ground beef | ~7.6 oz (215 g) | 436 | 53.9 g | 23.1 g | 0 g | $3.00 |
+| Jasmine rice | 1 cup cooked | 181 | 4 g | 1 g | 39 g | $0.13 |
+| Mixed vegetables | 1 cup (112 g) | 66 | 2.6 g | 0 g | 13.1 g | $0.50 |
+| Avocado | 1/2 | 120 | 1.5 g | 11 g | 6.5 g | $0.67 |
+| Olive oil | 1 tbsp | 120 | 0 g | 14 g | 0 g | $0.71 |
+| Eggs | 3 large at dinner | 210 | 18 g | 15 g | 0 g | $0.93 |
+| **Lunch** |  | **923** | **62 g** | **49.1 g** | **58.6 g** | **$5.01** |
+| **Dinner** |  | **1,133** | **80 g** | **64.1 g** | **58.6 g** | **$5.94** |
+
+#### Chicken thigh rice bowl
+
+I use 12 bone-in, skin-on thighs from Whole Foods in week 2, four per chicken day.
+
+| Ingredient | Amount | Cal | Protein | Fat | Carbs | Cost |
+|---|---|---:|---:|---:|---:|---:|
+| Chicken thighs | 2 (~12 oz raw, bone-in) | 410 | 41.1 g | 26 g | 0 g | $4.49 |
+| Jasmine rice | 1 cup cooked | 181 | 4 g | 1 g | 39 g | $0.13 |
+| Mixed vegetables | 1 cup (112 g) | 66 | 2.6 g | 0 g | 13.1 g | $0.50 |
+| Avocado | 1/2 | 120 | 1.5 g | 11 g | 6.5 g | $0.67 |
+| Olive oil | 1 tbsp | 120 | 0 g | 14 g | 0 g | $0.71 |
+| Eggs | 3 large at dinner | 210 | 18 g | 15 g | 0 g | $0.93 |
+| **Lunch** |  | **897** | **49.2 g** | **52 g** | **58.6 g** | **$6.50** |
+| **Dinner** |  | **1,107** | **67.2 g** | **67 g** | **58.6 g** | **$7.43** |
+
+#### Ribeye
+
+| Ingredient | Amount | Cal | Protein | Fat | Carbs | Cost |
+|---|---|---:|---:|---:|---:|---:|
+| Costco ribeye | 1 per meal (~10.7 oz raw) | 788 | 57 g | 61 g | 0 g | $10.00 |
+| Avocado | 1 at dinner | 240 | 3 g | 22 g | 13 g | $1.34 |
+| Eggs | 3 large at dinner | 210 | 18 g | 15 g | 0 g | $0.93 |
+| **Lunch** |  | **788** | **57 g** | **61 g** | **0 g** | **$10.00** |
+| **Dinner** |  | **1,238** | **78 g** | **98 g** | **13 g** | **$12.27** |
+
+#### Salmon
+
+| Ingredient | Per meal | Cal | Protein | Fat | Carbs | Cost |
+|---|---|---:|---:|---:|---:|---:|
+| Farmed Atlantic salmon | 8 oz raw | 472 | 46 g | 30 g | 0 g | $5.50 |
+| Jasmine rice | 1 cup cooked | 181 | 4 g | 1 g | 39 g | $0.13 |
+| Mixed vegetables | 1 cup (112 g) | 66 | 3 g | 0 g | 13 g | $0.50 |
+| Baked sweet potatoes | 2 medium | 205 | 5 g | 0 g | 47 g | $0.50 |
+| **Per meal** |  | **924** | **58 g** | **31 g** | **99 g** | **$6.63** |
+
+I bake 8 sweet potatoes a week. Each pair adds about 7.5 g of fiber. This table shows macros rounded to whole grams.
 
 ### Estimates
 
 I estimate 6 oz per chicken thigh at $5.99/lb for Bell & Evans. Two thighs yield about 177 g of roasted meat and skin, or 52% of the raw bone-in weight.
 
-Breakfast costs about $3.10, including $0.55 for the orange. Coffee and supplements bring the daily base to $4.26. Three dinner eggs add about $0.93.
+Six eggs cost about $1.85. I split that between breakfast ($0.92) and dinner ($0.93) to account for rounding.
 
-Rice ($0.13), vegetables ($0.50), half an avocado ($0.67) and olive oil ($0.71) cost $2.01 per bowl. Beef adds $3.00 and chicken adds $4.49. The beef weight is an estimate and may refer to raw or cooked meat.
+I estimate $6 for 32 oz of yogurt and $7.79 for a 4 lb bag of frozen blueberries. A $36 pack of beef makes 12 bowls. I haven’t confirmed whether the 215 g serving was weighed raw or cooked.
 
 I estimate each ribeye at $10, or about 10.7 oz raw at $14.99/lb. Salmon costs $10.99/lb. Two sweet potatoes cost about $0.50 at $5.66 for 6.5 lb.
 

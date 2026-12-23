@@ -1,86 +1,90 @@
 # Jason Nguyen — Stack
 
-Master document for Jason's personal website ("Stack"). Each section below is one "stack" — a self-contained area of Jason's life, habits, and practices. This file is the source content that the website will eventually be built from.
+Boston, MA · 26M · 5′4″ (162.6 cm) · 130 lb (59 kg)
 
-**Athlete profile (shared context):** 26M, 5'4" (162.6cm), 130 lb (59kg), Boston MA. Goal = lean muscle gain.
+My goal is to build lean muscle.
 
----
+## Nutrition
 
-## Nutrition Stack
+### Two-week rotation
 
-Daily breakfast: 3 large organic brown eggs, 1 medium navel orange (~140 g peeled), overnight oats with 1/2 cup dry rolled oats (estimated), 6 oz Chobani non-fat Greek yogurt and 1/3 pint frozen blueberries, plus black coffee. Breakfast provides about **570 calories, 39.7 g protein, 18.8 g fat and 62.6 g carbs**. Coffee is counted with drinks.
+I eat the same protein for lunch and dinner. I add 3 eggs at dinner on beef, chicken and ribeye days.
 
-Daily drinks and supplements: 1 L coconut water, Thorne Super EPA, 5g creatine, and one Sports Research D3 + K2 softgel (5,000 IU D3 / 100 mcg K2; daily frequency assumed).
+| Days per week | Week 1 | Week 2 |
+|---|---|---|
+| 3 days | Beef bowls | Chicken thigh bowls |
+| 2 days | Ribeye | Ribeye |
+| 2 days | Salmon | Salmon |
+| **Weekly cost** | **$133.73** | **$142.67** |
 
-### Weekly rotation
-
-- **3 beef days:** two beef rice bowls and 3 dinner eggs.
-- **2 steak days:** One ribeye at lunch and one at dinner. Dinner also includes 1 avocado and 3 eggs.
-- **2 salmon days:** Lunch and dinner each include 8 oz salmon, 1 cup cooked jasmine rice, 1 cup mixed vegetables and 2 baked sweet potatoes. That is 4 potatoes per salmon day and 8 per week. No dinner eggs.
-
-Each beef bowl retains the existing estimate: 923 calories, 62g protein, 49.1g fat, 58.6g carbs and ~$5.01. The original beef estimate has an unresolved raw-versus-cooked weight. No unlisted cooking oil or sauces are added.
-
-Two Costco ribeyes per steak day means 4 per week. Each steak weighs an estimated 10.7 oz raw, based on $10 per steak at $14.99/lb.
-
-- **Lunch** includes one ribeye (~788 calories, 57 g protein, 61 g fat, 0 g carbs and $10.00).
-- **Dinner** includes one ribeye, one avocado and three eggs (~1,238 calories, 78 g protein, 98 g fat, 13 g carbs and $12.27).
-
-Each salmon meal provides about **924 calories, 58 g protein, 31 g fat and 99 g carbs** and costs about **$6.63**. This assumes farmed Atlantic salmon weighed raw and medium sweet potatoes baked plain. The two potatoes add about 205 calories, 47 g carbs and 7.5 g fiber per meal.
-
-### Estimated totals
+### Estimated daily nutrition and cost
 
 | Day | Calories | Protein | Fat | Carbs | Cost |
 |---|---:|---:|---:|---:|---:|
-| Beef (3 days) | ~2,758 | ~182 g | ~133 g | ~212 g | ~$17.73 |
-| Ribeye (2 days) | ~2,728 | ~175 g | ~179 g | ~108 g | ~$29.05 |
-| Salmon (2 days) | ~2,550 | ~156 g | ~82 g | ~293 g | ~$20.04 |
-| **Weighted daily average** | **~2,690** | **~172 g** | **~131 g** | **~205 g** | **~$21.62** |
+| Beef | 2,638 | 182 g | 133 g | 180 g | $15.21 |
+| Chicken | 2,586 | 156 g | 139 g | 180 g | $18.19 |
+| Ribeye | 2,608 | 175 g | 179 g | 76 g | $26.53 |
+| Salmon | 2,430 | 156 g | 82 g | 261 g | $17.52 |
+| **Daily average** | **2,559** | **167 g** | **133 g** | **173 g** | **$19.74** |
 
-Estimated weekly cost is **~$151.37**, or **~$656/month** (52 weeks / 12). Each day includes breakfast, drinks and supplements (~$6.78/day), including an estimated $0.55 for one navel orange. Assumed prices: $10 per ribeye (Jason's estimate), salmon $10.99/lb, sweet potatoes $5.66 per 6.5 lb bag (~$0.50 per pair at 130 g each before baking), eggs $7.39/24, oats $7.89/10 lb. D3 + K2 is estimated at $29.99 for 160 softgels (~$0.19 each), assuming one daily; your frequency and price may differ. Other costs are carried forward. Figures are approximate, and actual weight, cooking losses, prices and unlisted foods can change totals.
+The two-week rotation costs about **$276.40**, or **$138.20 a week** and **$599 a month**.
 
-Sources: [D3 + K2 price](https://www.costco.com/p/-/sports-research-d3--k2-160-veggie-softgels/4000025085), [ribeye price](https://app.warehouserunner.com/costco/33666-beef-ribeye-steak-boneless-per-lb), [USDA-sourced ribeye nutrition](https://getfoodfacts.com/food/beef-ribeye-steak-boneless-choice-raw-2646172), [salmon price](https://app.warehouserunner.com/costco/31668-fresh-atlantic-salmon-fillet-farm-raised-per-lb), [USDA-sourced salmon nutrition](https://www.medyzen.in/nutrition/salmon-atlantic-farmed-raw), [baked sweet potato nutrition](https://www.urmc.rochester.edu/encyclopedia/content?contentid=11508-3&contenttypeid=76), [sweet potato price](https://sameday.costco.com/store/costco/products/34123509-sweet-potatoes-6-5-lbs-6-5-lb), [eggs](https://app.warehouserunner.com/costco/427381-kirkland-signature-organic-cage-free-eggs-2-dozen-grade-aa), [oats](https://app.warehouserunner.com/costco/1736339-ks-rolled-oats-whole-grain-10-lb), [navel orange nutrition](https://www.urmc.rochester.edu/encyclopedia/content?contentid=09202-2&contenttypeid=76), [orange price](https://express.stopandshop.com/store/stop-shop-express/products/3401790-navel-orange-each).
+### Breakfast
 
----
+I have 3 large Costco organic brown eggs, one medium navel orange (~140 g peeled) and overnight oats. I combine 1/2 cup of dry rolled oats (~40 g), 6 oz of Chobani nonfat Greek yogurt and 1/3 pint of frozen blueberries (~99 g).
 
-## Workout Regimen Stack
+**Breakfast** · 570 calories · 39.7 g protein · 18.8 g fat · 62.6 g carbs · $3.10
 
-**Gym:** Lifetime Fitness — $220/month membership
-**Strength training:** 3–4x/week (goal: lean muscle gain)
-**Split:** Standard PPL (Push / Pull / Legs) — nothing fancy
+### Drinks and supplements
 
-<!-- to fill in later: per-day exercises, sets/reps, weights, progression -->
+| Item | Daily serving | Cal | Nutrition | Cost |
+|---|---|---:|---|---:|
+| Folgers black coffee | 1 cup (8 fl oz) | 2 | ~95 mg caffeine | $0.07 |
+| Thorne Super EPA | 1 softgel | 10 | 1 g fat, including 813 mg omega-3s (425 mg EPA and 270 mg DHA) | $0.46 |
+| Thorne Creatine | 1 scoop | ~0 | 5 g creatine monohydrate | $0.44 |
+| Sports Research D3 + K2 | 1 softgel | ~0 | 125 mcg D3 (5,000 IU) and 100 mcg K2 (MK-7) | $0.19 |
+| Daily total |  | 12 | 0 g protein, 1 g fat, 0 g carbs | $1.16 |
 
+I assume one D3 + K2 softgel daily. I count calories and macros omitted from supplement labels as zero.
 
-### Cardio
-- **Run:** 1 lap around Jamaica Pond (Jamaica Plain, MA) — ~1.45 mi loop (measured; ~1.5 mi as commonly cited), ~29 ft elevation, paved path
-- **Frequency:** every lift day → 3–4x/week (paired with strength training)
-- **Pace:** ~9 min/mile → ~13 min/lap (~1.45 mi)
-- Estimated burn: ~130 kcal/lap at 130 lb bodyweight and 9 min/mi pace → ~390–520 kcal/week added
+### Lunch and dinner
 
-*Note: for muscle gain, do the run **after** lifting (or later in the day), not before — running first fatigues you and slightly reduces lifting performance. At ~1.5 mi it's short enough that interference with hypertrophy is minimal.*
+Each rice bowl has 1 cup of cooked jasmine rice, 1 cup of mixed vegetables (112 g), half an avocado and 1 tbsp of olive oil. Eggs are separate.
 
-### Recovery — Contrast therapy protocol
-- **Sauna:** 15 min @ 185°F
-- **Cold plunge:** 2 min immediately after (sauna → plunge; heat first, cold last)
+- **Beef bowl** · 7.6 oz (215 g) of 90/10 ground beef. Each bowl has 923 calories, 62 g protein, 49.1 g fat and 58.6 g carbs. It costs about $5.01.
+- **Chicken bowl** · 2 bone-in, skin-on thighs from Whole Foods. Each bowl has 897 calories, 49.2 g protein, 52 g fat and 58.6 g carbs. It costs about $6.50. I use 4 thighs per chicken day and 12 in week 2.
+- **Ribeye lunch** · 1 Costco ribeye. About 788 calories, 57 g protein, 61 g fat, 0 g carbs and $10.00.
+- **Ribeye dinner** · 1 ribeye, 1 avocado and 3 eggs. About 1,238 calories, 78 g protein, 98 g fat, 13 g carbs and $12.27.
+- **Salmon** · 8 oz of raw farmed Atlantic salmon, 1 cup each of cooked jasmine rice and mixed vegetables, and 2 medium baked sweet potatoes. Each meal has 924 calories, 58 g protein, 31 g fat and 99 g carbs. It costs about $6.63. The potatoes add 7.5 g of fiber per meal.
 
-*Note: ending on cold is great for alertness/recovery, but cold plunging within a few hours of lifting can blunt muscle-growth signaling — ideally separate the plunge from lift days if hypertrophy is the priority. Sauna heat does not have this tradeoff.*
+### Estimates
 
-<!-- to add: lifting split, sets/reps, cardio, progression -->
+I estimate 6 oz per chicken thigh at $5.99/lb for Bell & Evans. Two thighs yield about 177 g of roasted meat and skin, or 52% of the raw bone-in weight.
 
----
+Breakfast costs about $3.10, including $0.55 for the orange. Coffee and supplements bring the daily base to $4.26. Three dinner eggs add about $0.93.
 
-## Health Stack
+Rice ($0.13), vegetables ($0.50), half an avocado ($0.67) and olive oil ($0.71) cost $2.01 per bowl. Beef adds $3.00 and chicken adds $4.49. The beef weight is an estimate and may refer to raw or cooked meat.
 
-<!-- not yet started -->
+I estimate each ribeye at $10, or about 10.7 oz raw at $14.99/lb. Salmon costs $10.99/lb. Two sweet potatoes cost about $0.50 at $5.66 for 6.5 lb.
 
----
+Eggs cost $7.39 for 24 and oats cost $7.89 for 10 lb. Coffee costs $22.99 for about 340 cups. I estimate $41 for 90 fish oil softgels, $40 for 90 scoops of creatine and $29.99 for 160 D3 + K2 softgels.
 
-## Hobbies Stack
+I average 3 beef days, 3 chicken days, 4 ribeye days and 4 salmon days before rounding. Monthly cost uses 52 weeks divided by 12. Totals exclude unlisted oils, sauces and snacks.
 
-<!-- not yet started -->
+### Sources
 
----
+- **Chicken** · [Whole Foods chicken price](https://www.wholefoodsmarket.com/grocery/product/B07GNLMWGF) · [USDA chicken yield](https://foodbuyingguide.fns.usda.gov/files/Reports/USDA_FBG_Section1_MeatsAndMeatAlternatesYieldTable.pdf#page=25) · [Roasted thigh nutrition](https://fdc.nal.usda.gov/food-details/173625/nutrients)
+- **Drinks and supplements** · [Coffee](https://www.urmc.rochester.edu/encyclopedia/content?contentid=14209-1&contenttypeid=76) · [Super EPA](https://www.iherb.com/pr/thorne-super-epa-90-gelcaps/18682) · [Creatine](https://www.thorne.com/products/dp/creatine) · [D3 + K2](https://www.costco.com/p/-/1674847)
+- **Other meals** · [ribeye price](https://app.warehouserunner.com/costco/33666-beef-ribeye-steak-boneless-per-lb) · [USDA-sourced ribeye nutrition](https://getfoodfacts.com/food/beef-ribeye-steak-boneless-choice-raw-2646172) · [salmon price](https://app.warehouserunner.com/costco/31668-fresh-atlantic-salmon-fillet-farm-raised-per-lb) · [USDA-sourced salmon nutrition](https://www.medyzen.in/nutrition/salmon-atlantic-farmed-raw) · [baked sweet potato nutrition](https://www.urmc.rochester.edu/encyclopedia/content?contentid=11508-3&contenttypeid=76) · [sweet potato price](https://sameday.costco.com/store/costco/products/34123509-sweet-potatoes-6-5-lbs-6-5-lb) · [eggs](https://app.warehouserunner.com/costco/427381-kirkland-signature-organic-cage-free-eggs-2-dozen-grade-aa) · [oats](https://app.warehouserunner.com/costco/1736339-ks-rolled-oats-whole-grain-10-lb) · [navel orange nutrition](https://www.urmc.rochester.edu/encyclopedia/content?contentid=09202-2&contenttypeid=76) · [orange price](https://express.stopandshop.com/store/stop-shop-express/products/3401790-navel-orange-each)
 
-## Reading Stack
+## Workout
 
-<!-- not yet started -->
+I lift 3–4 days a week at Life Time Fitness ($220/month), rotating through push, pull and leg days.
+
+### Running
+
+On lifting days, I run one lap around Jamaica Pond in Boston. The paved loop is about 1.45 miles with 29 feet of elevation gain. At 9 minutes per mile, a lap takes about 13 minutes. I estimate 130 calories per lap or 390–520 per week at 130 lb.
+
+### Recovery
+
+I spend 15 minutes in the sauna at 185°F, then 2 minutes in the cold plunge.

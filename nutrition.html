@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +15,10 @@
   th, td { border:1px solid #000000; padding:3px 8px; text-align:left; font-size:15px; }
   td.n, th.n { text-align:right; }
   tr.total td { font-weight:bold; }
-  ul { padding-left:22px; }
+  details { margin:14px 0; }
+  summary { font-weight:bold; cursor:pointer; }
+  .servings td { vertical-align:top; }
+  .servings td:nth-child(4) { overflow-wrap:anywhere; }
   p.small { font-size:14px; color:#555555; }
   @media (max-width: 480px) {
     body { padding:0 10px; }
@@ -29,92 +32,121 @@
 </head>
 <body>
 
-<p><a href="index.html">&larr; back to Stack</a></p>
-
+<p><a href="index.html">&larr; Back to Stack</a></p>
 <h1>Nutrition Stack</h1>
-<p>My usual breakfast, drinks and supplements stay the same. The main meals rotate between beef bowls, ribeye and salmon throughout the week.</p>
+<p>I eat the same main dish for lunch and dinner. My rice bowls alternate between beef one week and chicken the next.</p>
+
+<h2>Two-week rotation</h2>
+<table aria-label="Lunch and dinner by week">
+<tr><th>Days per week</th><th>Week 1</th><th>Week 2</th></tr>
+<tr><td>3 days</td><td>Beef bowls</td><td>Chicken thigh bowls</td></tr>
+<tr><td>2 days</td><td>Ribeye</td><td>Ribeye</td></tr>
+<tr><td>2 days</td><td>Salmon</td><td>Salmon</td></tr>
+<tr class="total"><td>Weekly cost</td><td>$133.73</td><td>$142.67</td></tr>
+</table>
+<p>I eat the same breakfast every day. Dinner includes 3 extra eggs on beef, chicken and ribeye days.</p>
+
+<h2>Estimated daily nutrition and cost</h2>
+<table aria-label="Estimated daily nutrition and cost">
+<tr><th>Day</th><th class="n">Cal</th><th class="n">Protein</th><th class="n">Fat</th><th class="n">Carbs</th><th class="n">Cost</th></tr>
+<tr><td>Beef</td><td class="n">2,638</td><td class="n">182 g</td><td class="n">133 g</td><td class="n">180 g</td><td class="n">$15.21</td></tr>
+<tr><td>Chicken</td><td class="n">2,586</td><td class="n">156 g</td><td class="n">139 g</td><td class="n">180 g</td><td class="n">$18.19</td></tr>
+<tr><td>Ribeye</td><td class="n">2,608</td><td class="n">175 g</td><td class="n">179 g</td><td class="n">76 g</td><td class="n">$26.53</td></tr>
+<tr><td>Salmon</td><td class="n">2,430</td><td class="n">156 g</td><td class="n">82 g</td><td class="n">261 g</td><td class="n">$17.52</td></tr>
+<tr class="total"><td>Daily average</td><td class="n">2,559</td><td class="n">167 g</td><td class="n">133 g</td><td class="n">173 g</td><td class="n">$19.74</td></tr>
+</table>
+<p class="small"><b>$276.40</b> for two weeks, or about <b>$138.20 a week</b> and <b>$599 a month</b>.</p>
+
 <hr>
-<h2>Breakfast &mdash; every day</h2>
-<p>I have three large Costco organic brown eggs, overnight oats and one navel orange. I make the oats with rolled oats, Chobani non-fat Greek yogurt and frozen blueberries. I count my black coffee under drinks.</p>
-<table>
+<h2>Breakfast</h2>
+<p>I mix the oats, yogurt and blueberries the night before. Morning coffee is listed under drinks.</p>
+<table aria-label="Breakfast without coffee">
 <tr><th>Ingredient</th><th>Amount</th><th class="n">Cal</th><th class="n">Protein</th><th class="n">Fat</th><th class="n">Carbs</th></tr>
-<tr><td>Organic brown eggs</td><td>3 large</td><td class="n">210</td><td class="n">18 g</td><td class="n">15 g</td><td class="n">0 g</td></tr>
-<tr><td>Rolled oats</td><td>1/2 cup dry (40 g), estimated</td><td class="n">150</td><td class="n">5 g</td><td class="n">3 g</td><td class="n">27 g</td></tr>
+<tr><td>Costco organic brown eggs</td><td>3 large</td><td class="n">210</td><td class="n">18 g</td><td class="n">15 g</td><td class="n">0 g</td></tr>
+<tr><td>Rolled oats</td><td>1/2 cup dry (~40 g)</td><td class="n">150</td><td class="n">5 g</td><td class="n">3 g</td><td class="n">27 g</td></tr>
 <tr><td>Chobani non-fat Greek yogurt</td><td>6 oz</td><td class="n">90</td><td class="n">15 g</td><td class="n">0 g</td><td class="n">6 g</td></tr>
 <tr><td>Frozen blueberries</td><td>1/3 pint (~99 g)</td><td class="n">51</td><td class="n">0.4 g</td><td class="n">0.6 g</td><td class="n">12 g</td></tr>
 <tr><td>Navel orange</td><td>1 medium (~140 g peeled)</td><td class="n">69</td><td class="n">1.3 g</td><td class="n">0.2 g</td><td class="n">17.6 g</td></tr>
-<tr class="total"><td>Breakfast</td><td></td><td class="n">570</td><td class="n">39.7 g</td><td class="n">18.8 g</td><td class="n">62.6 g</td></tr>
+<tr class="total"><td colspan="2">Breakfast (~$3.10)</td><td class="n">570</td><td class="n">39.7 g</td><td class="n">18.8 g</td><td class="n">62.6 g</td></tr>
 </table>
-<h2>Weekly meal rotation</h2>
-<table>
-<tr><th>Days per week</th><th>Meals</th></tr>
-<tr><td>3 days</td><td>Two beef rice bowls; 3 eggs with dinner</td></tr>
-<tr><td>2 days</td><td>One ribeye at lunch and one at dinner. Dinner also includes 1 avocado and 3 eggs.</td></tr>
-<tr><td>2 days</td><td>Salmon at lunch and dinner, each with rice, mixed vegetables and 2 baked sweet potatoes</td></tr>
+
+<h2>Drinks and supplements</h2>
+<table class="servings" aria-label="Daily drinks and supplements">
+<tr><th>Item</th><th>Daily serving</th><th class="n">Cal</th><th>Nutrition</th><th class="n">Cost</th></tr>
+<tr><td>Folgers black coffee</td><td>1 cup (8&nbsp;fl&nbsp;oz)</td><td class="n">2</td><td>~95 mg caffeine</td><td class="n">$0.07</td></tr>
+<tr><td>Thorne Super EPA</td><td>1 softgel</td><td class="n">10</td><td>1 g fat, including 813 mg omega-3s (425 mg EPA and 270 mg DHA)</td><td class="n">$0.46</td></tr>
+<tr><td>Thorne Creatine</td><td>1 scoop</td><td class="n">~0</td><td>5 g creatine monohydrate</td><td class="n">$0.44</td></tr>
+<tr><td>Sports Research D3 + K2</td><td>1 softgel</td><td class="n">~0</td><td>125 mcg D3 (5,000 IU) and 100 mcg K2 (MK-7)</td><td class="n">$0.19</td></tr>
+<tr class="total"><td colspan="2">Daily total</td><td class="n">12</td><td>0 g protein, 1 g fat, 0 g carbs</td><td class="n">$1.16</td></tr>
 </table>
-<p class="small">The breakfast eggs are separate from the dinner eggs. Dinner eggs are included only on beef and steak days.</p>
-<h2>Beef rice bowl</h2>
-<p>Two bowls on each beef day. Each bowl has ground beef, jasmine rice, mixed vegetables, half an avocado and olive oil.</p>
-<table>
+<p class="small">I assume one D3 + K2 softgel daily. I count calories and macros omitted from supplement labels as zero.</p>
+
+<hr>
+<h2>Lunch and dinner</h2>
+<p>Each bowl is one serving. I count the dinner eggs separately.</p>
+
+<h3>Beef rice bowl</h3>
+<table aria-label="Beef rice bowl">
 <tr><th>Ingredient</th><th>Per bowl</th><th class="n">Cal</th><th class="n">Protein</th><th class="n">Fat</th><th class="n">Carbs</th></tr>
-<tr><td>90/10 ground beef</td><td>7.6 oz (215 g), original estimate</td><td class="n">436</td><td class="n">53.9 g</td><td class="n">23.1 g</td><td class="n">0 g</td></tr>
+<tr><td>90/10 ground beef</td><td>~7.6 oz (215 g)</td><td class="n">436</td><td class="n">53.9 g</td><td class="n">23.1 g</td><td class="n">0 g</td></tr>
 <tr><td>Jasmine rice</td><td>1 cup cooked</td><td class="n">181</td><td class="n">4 g</td><td class="n">1 g</td><td class="n">39 g</td></tr>
-<tr><td>Mixed vegetables</td><td>1 cup (112 g)</td><td class="n">66</td><td class="n">2.6 g</td><td class="n">0 g</td><td class="n">13.1 g</td></tr>
+<tr><td>Mixed vegetables</td><td>1 cup (112&nbsp;g)</td><td class="n">66</td><td class="n">2.6 g</td><td class="n">0 g</td><td class="n">13.1 g</td></tr>
 <tr><td>Avocado</td><td>1/2</td><td class="n">120</td><td class="n">1.5 g</td><td class="n">11 g</td><td class="n">6.5 g</td></tr>
 <tr><td>Olive oil</td><td>1 tbsp</td><td class="n">120</td><td class="n">0 g</td><td class="n">14 g</td><td class="n">0 g</td></tr>
-<tr class="total"><td>Per bowl</td><td></td><td class="n">923</td><td class="n">62 g</td><td class="n">49.1 g</td><td class="n">58.6 g</td></tr>
+<tr class="total"><td colspan="2">Per bowl (~$5.01)</td><td class="n">923</td><td class="n">62 g</td><td class="n">49.1 g</td><td class="n">58.6 g</td></tr>
 </table>
-<h2>Ribeye lunch and dinner</h2>
-<p>I eat one Costco ribeye at lunch and one at dinner, or 4 per week. I add avocado and eggs at dinner.</p>
+
+<h3>Chicken thigh rice bowl</h3>
+<p>I use 12 bone-in, skin-on thighs from Whole Foods in week 2, four per chicken day.</p>
+<table aria-label="Chicken thigh rice bowl">
+<tr><th>Ingredient</th><th>Per bowl</th><th class="n">Cal</th><th class="n">Protein</th><th class="n">Fat</th><th class="n">Carbs</th></tr>
+<tr><td>Chicken thighs</td><td>2 (~12 oz raw, bone-in)</td><td class="n">410</td><td class="n">41.1 g</td><td class="n">26 g</td><td class="n">0 g</td></tr>
+<tr><td>Jasmine rice</td><td>1 cup cooked</td><td class="n">181</td><td class="n">4 g</td><td class="n">1 g</td><td class="n">39 g</td></tr>
+<tr><td>Mixed vegetables</td><td>1 cup (112&nbsp;g)</td><td class="n">66</td><td class="n">2.6 g</td><td class="n">0 g</td><td class="n">13.1 g</td></tr>
+<tr><td>Avocado</td><td>1/2</td><td class="n">120</td><td class="n">1.5 g</td><td class="n">11 g</td><td class="n">6.5 g</td></tr>
+<tr><td>Olive oil</td><td>1 tbsp</td><td class="n">120</td><td class="n">0 g</td><td class="n">14 g</td><td class="n">0 g</td></tr>
+<tr class="total"><td colspan="2">Per bowl (~$6.50)</td><td class="n">897</td><td class="n">49.2 g</td><td class="n">52 g</td><td class="n">58.6 g</td></tr>
+</table>
+<p class="small">I estimate 6 oz per thigh at $5.99/lb for Bell &amp; Evans. The bones count toward the price. Nutrition is based on about 177 g of roasted meat and skin, or 52% of the raw weight.</p>
+
+<h3>Ribeye</h3>
 <table aria-label="Ribeye lunch and dinner">
 <tr><th>Ingredient</th><th>Amount</th><th class="n">Cal</th><th class="n">Protein</th><th class="n">Fat</th><th class="n">Carbs</th></tr>
-<tr><td>Ribeye steak</td><td>1 per meal</td><td class="n">788</td><td class="n">57 g</td><td class="n">61 g</td><td class="n">0 g</td></tr>
+<tr><td>Costco ribeye</td><td>1 per meal (~10.7 oz raw)</td><td class="n">788</td><td class="n">57 g</td><td class="n">61 g</td><td class="n">0 g</td></tr>
 <tr><td>Avocado</td><td>1 at dinner</td><td class="n">240</td><td class="n">3 g</td><td class="n">22 g</td><td class="n">13 g</td></tr>
 <tr><td>Eggs</td><td>3 large at dinner</td><td class="n">210</td><td class="n">18 g</td><td class="n">15 g</td><td class="n">0 g</td></tr>
 <tr class="total"><td colspan="2">Lunch (~$10.00)</td><td class="n">788</td><td class="n">57 g</td><td class="n">61 g</td><td class="n">0 g</td></tr>
 <tr class="total"><td colspan="2">Dinner (~$12.27)</td><td class="n">1,238</td><td class="n">78 g</td><td class="n">98 g</td><td class="n">13 g</td></tr>
 </table>
-<p class="small">Each steak weighs an estimated 10.7 oz raw, based on $10 per steak at $14.99/lb. Actual weight, marbling and trimming affect the estimates.</p>
-<h2>Salmon meal</h2>
-<p>I eat the same meal for lunch and dinner on salmon days. That adds up to 4 sweet potatoes a day, or 8 per week.</p>
+
+<h3>Salmon</h3>
 <table aria-label="Salmon meal">
 <tr><th>Ingredient</th><th>Per meal</th><th class="n">Cal</th><th class="n">Protein</th><th class="n">Fat</th><th class="n">Carbs</th></tr>
-<tr><td>Atlantic salmon</td><td>8 oz raw</td><td class="n">472</td><td class="n">46 g</td><td class="n">30 g</td><td class="n">0 g</td></tr>
+<tr><td>Farmed Atlantic salmon</td><td>8 oz raw</td><td class="n">472</td><td class="n">46 g</td><td class="n">30 g</td><td class="n">0 g</td></tr>
 <tr><td>Jasmine rice</td><td>1 cup cooked</td><td class="n">181</td><td class="n">4 g</td><td class="n">1 g</td><td class="n">39 g</td></tr>
 <tr><td>Mixed vegetables</td><td>1 cup (112&nbsp;g)</td><td class="n">66</td><td class="n">3 g</td><td class="n">0 g</td><td class="n">13 g</td></tr>
 <tr><td>Baked sweet potatoes</td><td>2 medium</td><td class="n">205</td><td class="n">5 g</td><td class="n">0 g</td><td class="n">47 g</td></tr>
 <tr class="total"><td colspan="2">Per meal (~$6.63)</td><td class="n">924</td><td class="n">58 g</td><td class="n">31 g</td><td class="n">99 g</td></tr>
 </table>
-<p class="small">Estimates use farmed Atlantic salmon and sweet potatoes baked plain. The two potatoes provide about 7.5 g of fiber. Protein, fat and carbs are rounded to whole grams for each ingredient.</p>
-<h2>Drinks and supplements</h2>
-<p>Daily: 1 L Kirkland organic coconut water, one cup Folgers black coffee, Thorne Super EPA, 5 g Thorne creatine and one Sports Research D3 + K2 softgel (5,000 IU D3 / 100 mcg K2; daily frequency assumed). Coconut water adds 120 calories and 32 g of carbs. Coffee adds 2 calories and fish oil adds 10 calories and 1 g of fat.</p>
-<hr>
-<h2>Estimated daily nutrition</h2>
-<p class="small">Each day includes breakfast, drinks and supplements plus the specified meals. Values are approximate and exclude unlisted cooking oil or sauces. Beef bowl values are carried forward from earlier estimates, including an unresolved raw-versus-cooked beef weight; check the package and portion weights for accuracy.</p>
-<table>
-<tr><th>Day</th><th class="n">Calories</th><th class="n">Protein</th><th class="n">Fat</th><th class="n">Carbs</th></tr>
-<tr><td>Beef &mdash; 3 days/week</td><td class="n">~2,758</td><td class="n">~182 g</td><td class="n">~133 g</td><td class="n">~212 g</td></tr>
-<tr><td>Ribeye &mdash; 2 days/week</td><td class="n">~2,728</td><td class="n">~175 g</td><td class="n">~179 g</td><td class="n">~108 g</td></tr>
-<tr><td>Salmon &mdash; 2 days/week</td><td class="n">~2,550</td><td class="n">~156 g</td><td class="n">~82 g</td><td class="n">~293 g</td></tr>
-<tr class="total"><td>Weighted daily average</td><td class="n">~2,690</td><td class="n">~172 g</td><td class="n">~131 g</td><td class="n">~205 g</td></tr>
-</table>
-<p class="small">I calculate the daily average across 3 beef days, 2 ribeye days and 2 salmon days before rounding. It is not a full micronutrient analysis. Actual intake may be higher if there are other meals, snacks, drinks or added fats.</p>
-<hr>
-<h2>Estimated costs</h2>
-<table>
-<tr><th>Day</th><th class="n">Estimated cost</th></tr>
-<tr><td>Beef day: 2 bowls and 3 dinner eggs</td><td class="n">~$17.73</td></tr>
-<tr><td>Ribeye day &mdash; 2 steaks, 1 avocado and 3 dinner eggs</td><td class="n">~$29.05</td></tr>
-<tr><td>Salmon day &mdash; 2 meals with 4 baked sweet potatoes total</td><td class="n">~$20.04</td></tr>
-<tr class="total"><td>Weekly: 3 beef, 2 ribeye, 2 salmon days</td><td class="n">~$151.37</td></tr>
-<tr class="total"><td>Daily average</td><td class="n">~$21.62</td></tr>
-<tr class="total"><td>Monthly average (52 weeks / 12)</td><td class="n">~$656</td></tr>
-</table>
-<p class="small">Breakfast, coconut water, coffee and supplements cost about $6.78 a day, including $0.55 for one navel orange. The two ribeyes cost about $20 per steak day. Salmon costs $10.99/lb (~$5.50 for 8 oz raw). A $5.66 bag of sweet potatoes (6.5 lb) works out to about $0.50 per pair at 130 g each before baking. Eggs use $7.39/24; oats use $7.89/10 lb. The bowl ($5.01 each), avocado ($1.34), rice ($0.13) and vegetables ($0.50) use previous estimates. D3 + K2 is estimated at $29.99 for 160 softgels (~$0.19 each) at one softgel daily; frequency and your actual purchase price may differ. Prices vary by location and date.</p>
-<p class="small">Sources: <a href="https://www.costco.com/p/-/sports-research-d3--k2-160-veggie-softgels/4000025085">D3 + K2 price</a>; <a href="https://app.warehouserunner.com/costco/33666-beef-ribeye-steak-boneless-per-lb">ribeye price</a>; <a href="https://getfoodfacts.com/food/beef-ribeye-steak-boneless-choice-raw-2646172">USDA-sourced ribeye nutrition</a>; <a href="https://app.warehouserunner.com/costco/31668-fresh-atlantic-salmon-fillet-farm-raised-per-lb">salmon price</a>; <a href="https://www.medyzen.in/nutrition/salmon-atlantic-farmed-raw">USDA-sourced salmon nutrition</a>; <a href="https://www.urmc.rochester.edu/encyclopedia/content?contentid=11508-3&amp;contenttypeid=76">baked sweet potato nutrition</a>; <a href="https://sameday.costco.com/store/costco/products/34123509-sweet-potatoes-6-5-lbs-6-5-lb">sweet potato price</a>; <a href="https://app.warehouserunner.com/costco/427381-kirkland-signature-organic-cage-free-eggs-2-dozen-grade-aa">eggs</a>; <a href="https://app.warehouserunner.com/costco/1736339-ks-rolled-oats-whole-grain-10-lb">oats</a>, <a href="https://www.urmc.rochester.edu/encyclopedia/content?contentid=09202-2&amp;contenttypeid=76">navel orange nutrition</a> and <a href="https://express.stopandshop.com/store/stop-shop-express/products/3401790-navel-orange-each">orange price</a>.</p>
+<p class="small">I bake 8 sweet potatoes a week. Each pair adds about 7.5 g of fiber. This table shows macros rounded to whole grams.</p>
 
 <hr>
-<p><a href="index.html">&larr; back to Stack</a></p>
+<details>
+<summary>How I estimate portions and costs</summary>
+<p class="small">Breakfast costs about $3.10, including $0.55 for the orange. Coffee and supplements bring the daily base to $4.26. Three dinner eggs add about $0.93.</p>
+<p class="small">Rice ($0.13), vegetables ($0.50), half an avocado ($0.67) and olive oil ($0.71) cost $2.01 per bowl. Beef adds $3.00 and chicken adds $4.49. The beef weight is an estimate and may refer to raw or cooked meat.</p>
+<p class="small">I estimate each ribeye at $10, or about 10.7 oz raw at $14.99/lb. Salmon costs $10.99/lb. Two sweet potatoes cost about $0.50 at $5.66 for 6.5 lb.</p>
+<p class="small">Eggs cost $7.39 for 24 and oats cost $7.89 for 10 lb. Coffee costs $22.99 for about 340 cups. I estimate $41 for 90 fish oil softgels, $40 for 90 scoops of creatine and $29.99 for 160 D3 + K2 softgels.</p>
+<p class="small">I average 3 beef days, 3 chicken days, 4 ribeye days and 4 salmon days before rounding. Monthly cost uses 52 weeks divided by 12. Totals exclude unlisted oils, sauces and snacks.</p>
+</details>
+<details>
+<summary>Sources</summary>
+<p class="small"><b>Chicken</b><br><a href="https://www.wholefoodsmarket.com/grocery/product/B07GNLMWGF">Whole Foods chicken price</a> &middot; <a href="https://foodbuyingguide.fns.usda.gov/files/Reports/USDA_FBG_Section1_MeatsAndMeatAlternatesYieldTable.pdf#page=25">USDA chicken yield</a> &middot; <a href="https://fdc.nal.usda.gov/food-details/173625/nutrients">Roasted thigh nutrition</a></p>
+<p class="small"><b>Drinks and supplements</b><br><a href="https://www.urmc.rochester.edu/encyclopedia/content?contentid=14209-1&amp;contenttypeid=76">Coffee</a> &middot; <a href="https://www.iherb.com/pr/thorne-super-epa-90-gelcaps/18682">Super EPA</a> &middot; <a href="https://www.thorne.com/products/dp/creatine">Creatine</a> &middot; <a href="https://www.costco.com/p/-/1674847">D3 + K2</a></p>
+<p class="small"><b>Other meals</b><br><a href="https://app.warehouserunner.com/costco/33666-beef-ribeye-steak-boneless-per-lb">ribeye price</a> &middot; <a href="https://getfoodfacts.com/food/beef-ribeye-steak-boneless-choice-raw-2646172">USDA-sourced ribeye nutrition</a> &middot; <a href="https://app.warehouserunner.com/costco/31668-fresh-atlantic-salmon-fillet-farm-raised-per-lb">salmon price</a> &middot; <a href="https://www.medyzen.in/nutrition/salmon-atlantic-farmed-raw">USDA-sourced salmon nutrition</a> &middot; <a href="https://www.urmc.rochester.edu/encyclopedia/content?contentid=11508-3&amp;contenttypeid=76">baked sweet potato nutrition</a> &middot; <a href="https://sameday.costco.com/store/costco/products/34123509-sweet-potatoes-6-5-lbs-6-5-lb">sweet potato price</a> &middot; <a href="https://app.warehouserunner.com/costco/427381-kirkland-signature-organic-cage-free-eggs-2-dozen-grade-aa">eggs</a> &middot; <a href="https://app.warehouserunner.com/costco/1736339-ks-rolled-oats-whole-grain-10-lb">oats</a> &middot; <a href="https://www.urmc.rochester.edu/encyclopedia/content?contentid=09202-2&amp;contenttypeid=76">navel orange nutrition</a> &middot; <a href="https://express.stopandshop.com/store/stop-shop-express/products/3401790-navel-orange-each">orange price</a></p>
+</details>
+<hr>
+<p><a href="index.html">&larr; Back to Stack</a></p>
 
 </body>
 </html>

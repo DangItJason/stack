@@ -17,6 +17,14 @@
   tr.total td { font-weight:bold; }
   ul { padding-left:22px; }
   p.small { font-size:14px; color:#555555; }
+  @media (max-width: 480px) {
+    body { padding:0 10px; }
+    th, td { padding:4px 3px; font-size:14px; }
+    td.n { white-space:nowrap; }
+  }
+  @media (max-width: 359px) {
+    th, td { padding:4px 2px; font-size:13px; }
+  }
 </style>
 </head>
 <body>
@@ -56,14 +64,27 @@
 <tr class="total"><td>Per bowl</td><td></td><td class="n">923</td><td class="n">62 g</td><td class="n">49.1 g</td><td class="n">58.6 g</td></tr>
 </table>
 <h2>Ribeye lunch and dinner</h2>
-<p>I eat 2 Costco ribeyes on each steak day, or 4 per week.</p>
-<p><b>Lunch</b> includes one ribeye. It provides about <b>788 calories, 57 g protein, 61 g fat and 0 g carbs</b> and costs about <b>$10.00</b>.</p>
-<p><b>Dinner</b> includes one ribeye, one avocado and three eggs. It provides about <b>1,238 calories, 78 g protein, 98 g fat and 13 g carbs</b> and costs about <b>$12.27</b>.</p>
+<p>I eat one Costco ribeye at lunch and one at dinner, or 4 per week. I add avocado and eggs at dinner.</p>
+<table aria-label="Ribeye lunch and dinner">
+<tr><th>Ingredient</th><th>Amount</th><th class="n">Cal</th><th class="n">Protein</th><th class="n">Fat</th><th class="n">Carbs</th></tr>
+<tr><td>Ribeye steak</td><td>1 per meal</td><td class="n">788</td><td class="n">57 g</td><td class="n">61 g</td><td class="n">0 g</td></tr>
+<tr><td>Avocado</td><td>1 at dinner</td><td class="n">240</td><td class="n">3 g</td><td class="n">22 g</td><td class="n">13 g</td></tr>
+<tr><td>Eggs</td><td>3 large at dinner</td><td class="n">210</td><td class="n">18 g</td><td class="n">15 g</td><td class="n">0 g</td></tr>
+<tr class="total"><td colspan="2">Lunch (~$10.00)</td><td class="n">788</td><td class="n">57 g</td><td class="n">61 g</td><td class="n">0 g</td></tr>
+<tr class="total"><td colspan="2">Dinner (~$12.27)</td><td class="n">1,238</td><td class="n">78 g</td><td class="n">98 g</td><td class="n">13 g</td></tr>
+</table>
 <p class="small">Each steak weighs an estimated 10.7 oz raw, based on $10 per steak at $14.99/lb. Actual weight, marbling and trimming affect the estimates.</p>
 <h2>Salmon meal</h2>
-<p>Both lunch and dinner include 8 oz salmon, 1 cup cooked jasmine rice, 1 cup mixed vegetables and 2 baked sweet potatoes. That&rsquo;s 4 sweet potatoes per salmon day, or 8 per week.</p>
-<p>Each meal provides about <b>924 calories, 58 g protein, 31 g fat and 99 g carbs</b> and costs about <b>$6.63</b>.</p>
-<p class="small">Estimates assume farmed Atlantic salmon weighed raw and medium sweet potatoes baked plain. The two potatoes add about 205 calories, 47 g carbs and 7.5 g fiber per meal. Rice and vegetables use the beef bowl estimates.</p>
+<p>I eat the same meal for lunch and dinner on salmon days. That adds up to 4 sweet potatoes a day, or 8 per week.</p>
+<table aria-label="Salmon meal">
+<tr><th>Ingredient</th><th>Per meal</th><th class="n">Cal</th><th class="n">Protein</th><th class="n">Fat</th><th class="n">Carbs</th></tr>
+<tr><td>Atlantic salmon</td><td>8 oz raw</td><td class="n">472</td><td class="n">46 g</td><td class="n">30 g</td><td class="n">0 g</td></tr>
+<tr><td>Jasmine rice</td><td>1 cup cooked</td><td class="n">181</td><td class="n">4 g</td><td class="n">1 g</td><td class="n">39 g</td></tr>
+<tr><td>Mixed vegetables</td><td>1 cup (112&nbsp;g)</td><td class="n">66</td><td class="n">3 g</td><td class="n">0 g</td><td class="n">13 g</td></tr>
+<tr><td>Baked sweet potatoes</td><td>2 medium</td><td class="n">205</td><td class="n">5 g</td><td class="n">0 g</td><td class="n">47 g</td></tr>
+<tr class="total"><td colspan="2">Per meal (~$6.63)</td><td class="n">924</td><td class="n">58 g</td><td class="n">31 g</td><td class="n">99 g</td></tr>
+</table>
+<p class="small">Estimates use farmed Atlantic salmon and sweet potatoes baked plain. The two potatoes provide about 7.5 g of fiber. Protein, fat and carbs are rounded to whole grams for each ingredient.</p>
 <h2>Drinks and supplements</h2>
 <p>Daily: 1 L Kirkland organic coconut water, one cup Folgers black coffee, Thorne Super EPA, 5 g Thorne creatine and one Sports Research D3 + K2 softgel (5,000 IU D3 / 100 mcg K2; daily frequency assumed). The daily estimates include 120 calories from coconut water, 2 from coffee and 10 from fish oil.</p>
 <hr>

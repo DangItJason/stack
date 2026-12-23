@@ -8,7 +8,7 @@ Master document for Jason's personal website ("Stack"). Each section below is on
 
 ## Nutrition Stack
 
-Daily pattern: 2x beef rice bowls/day (6x/week), 1 breakfast/day, coconut water, black coffee, supplements.
+Daily pattern: 2x beef rice bowls/day (6x/week), 1 breakfast/day (3 large organic brown eggs from Costco and overnight oats with rolled oats, Chobani yogurt, and blueberries), 3 more eggs with dinner, coconut water, black coffee, supplements.
 
 ### Foods & Ingredients
 
@@ -28,9 +28,14 @@ Total Carb 10 g (Fiber 3 g, Sugar 3 g) | Protein 2 g
 Calcium 20 mg | Iron 0.6 mg | Potassium 150 mg
 `
 
-#### Chobani Non-Fat Greek Yogurt + 1/3 pint frozen blueberries (breakfast)
+#### Breakfast: 3 large organic brown eggs from Costco and overnight oats
+- Rolled oats: amount not specified.
+- Overnight oats also include:
 - Chobani Non-Fat Plain Greek: 90 Cal | 0g Fat | 6g Carbs | 15g Protein
 - Frozen blueberries, 1/3 pint (~99g), USDA: ~51 Cal | 0.6g Fat | 12g Carbs | 4g Fiber | 8g Sugar | 0.4g Protein
+
+#### Dinner eggs
+- 3 large organic brown eggs from Costco, with dinner.
 
 #### 1 whole avocado/day (1/2 in each beef rice bowl, 2x/day)
 Medium Hass avocado, whole (USDA/Harvard): 240 Cal | 22g Fat (Sat 3g) | 13g Carbs | 10g Fiber | 0.4g Sugar | 3g Protein | 11mg Sodium | 690mg Potassium | 39mg Magnesium
@@ -59,7 +64,9 @@ Black brewed, ~8 fl oz: ~2 Cal | 0g Fat | 0g Carbs | 0g Protein | ~95mg caffeine
 
 **Supplement cost total: ~$1.33/day (~$9.29/week, ~$40/month)**
 
-### Daily Totals (calculated)
+### Previous Daily Totals (calculated)
+
+These estimates predate the addition of six eggs and rolled oats and do not represent the current diet. The oat amount is needed to update them.
 
 Basis: 2x beef+rice+veg+avocado+oil bowls/day, 1L Kirkland coconut water/day, 1x yogurt + blueberries (breakfast), 1 black coffee/day, supplements (fish oil + Magwell).
 
@@ -83,7 +90,9 @@ Basis: 2x beef+rice+veg+avocado+oil bowls/day, 1L Kirkland coconut water/day, 1x
 
 Assumptions: 5.7 lbs ground beef scaled directly against the label's per-84g figures (no raw→cooked adjustment); "3/4 bag" mixed veg = 15.75 servings split across 12 meals; 1/3 pint blueberries ≈ 99g; coconut water = full 1L bottle (4 servings)/day; potassium/calcium totals don't include rice or yogurt (not provided/negligible on those labels).
 
-### Nutritionist Review (2026-06-30)
+### Previous Nutritionist Review (2026-06-30)
+
+This review predates the addition of eggs and oats and may no longer apply.
 
 **Estimated maintenance (TDEE):** ~2,296 kcal/day (Mifflin-St Jeor BMR ~1,481 kcal × 1.55 moderate-activity factor).
 **Muscle-gain target:** ~2,600–2,800 kcal/day (a ~300–500 kcal surplus).
@@ -108,7 +117,9 @@ Assumptions: 5.7 lbs ground beef scaled directly against the label's per-84g fig
 4. **Sodium (raise, don't cut)** — only ~667mg/day, low for a lifter. Salt the beef bowls (~½ tsp/day).
 5. **Saturated fat (watch)** — ~25g vs. ~14g AHA target. Optional: dial EVOO to 1 tbsp/day.
 
-### Cost Rundown
+### Previous Cost Rundown
+
+These estimates exclude the eggs and oats; their prices and the oat portion are needed to update costs.
 
 | Item | Unit cost | Qty/meal | Cost/meal |
 |---|---|---|---|

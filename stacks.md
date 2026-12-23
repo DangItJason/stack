@@ -21,13 +21,13 @@ Each cost covers all meals, drinks and supplements for the days shown.
 
 ### Estimated daily nutrition and cost
 
-| Day | Cost | Cal | Protein | Fat | Saturated fat | Carbs | Fiber | Sodium | Cholesterol | Total sugar | Added sugar | Potassium |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Beef | $15.21 | 2,638 | 183 g | 133 g | 35 g | 180 g | 29.8 g | 920 mg | 1,478 mg | 35.7 g | 0 g | 3,965 mg |
-| Chicken | $18.19 | 2,586 | 157 g | 139 g | 31.6 g | 180 g | 29.8 g | 950 mg | 1,590 mg | 35.7 g | 0 g | 3,301 mg |
-| Ribeye | $26.53 | 2,608 | 176 g | 179 g | 61 g | 76 g | 19.8 g | 761 mg | 1,500 mg | 27.7 g | 0 g | 3,659 mg |
-| Salmon | $17.52 | 2,430 | 157 g | 82 g | 19.5 g | 261 g | 34.8 g | 798 mg | 815 mg | 64.9 g | 0 g | 5,317 mg |
-| **Daily average** | **$19.74** | **2,559** | **168 g** | **133 g** | **37.3 g** | **173 g** | **28.4 g** | **846 mg** | **1,319 mg** | **41.8 g** | **0 g** | **4,122 mg** |
+| Day | Cost | Cal | Protein | Fat | Saturated fat | Carbs | Fiber | Sodium | Cholesterol | Total sugar | Potassium |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Beef | $15.21 | 2,638 | 183 g | 133 g | 35 g | 180 g | 29.8 g | 920 mg | 1,478 mg | 35.7 g | 3,965 mg |
+| Chicken | $18.19 | 2,586 | 157 g | 139 g | 31.6 g | 180 g | 29.8 g | 950 mg | 1,590 mg | 35.7 g | 3,301 mg |
+| Ribeye | $26.53 | 2,608 | 176 g | 179 g | 61 g | 76 g | 19.8 g | 761 mg | 1,500 mg | 27.7 g | 3,659 mg |
+| Salmon | $17.52 | 2,430 | 157 g | 82 g | 19.5 g | 261 g | 34.8 g | 798 mg | 815 mg | 64.9 g | 5,317 mg |
+| **Daily average** | **$19.74** | **2,559** | **168 g** | **133 g** | **37.3 g** | **173 g** | **28.4 g** | **846 mg** | **1,319 mg** | **41.8 g** | **4,122 mg** |
 
 The average covers 14 days. Sodium excludes added salt and sauces.
 
@@ -37,24 +37,24 @@ The two-week rotation costs about **$276.40**, or **$138.20 a week** and **$599 
 
 I mix the oats, yogurt and blueberries the night before. I count coffee under drinks.
 
-| Ingredient | Amount | Cost | Cal | Protein | Fat | Saturated fat | Carbs | Fiber | Sodium | Cholesterol | Total sugar | Added sugar | Potassium |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Costco organic brown eggs | 3 large | $0.92 | 210 | 18 g | 15 g | 4.5 g | 0 g | 0 g | 210 mg | 555 mg | 0 g | 0 g | 210 mg |
-| Rolled oats | 1/2 cup dry (~40 g) | $0.07 | 150 | 5 g | 3 g | 0.5 g | 27 g | 4 g | 0 mg | 0 mg | 1 g | 0 g | 150 mg |
-| Chobani non-fat Greek yogurt | 6 oz | $1.13 | 90 | 16 g | 0 g | 0 g | 6 g | 0 g | 65 mg | 10 mg | 6 g | 0 g | 250 mg |
-| Frozen blueberries | 1/3 pint (~99 g) | $0.43 | 51 | 0.4 g | 0.6 g | 0.1 g | 12 g | 2.7 g | 1 mg | 0 mg | 8.4 g | 0 g | 53 mg |
-| Navel orange | 1 medium (~140 g peeled) | $0.55 | 69 | 1.3 g | 0.2 g | 0 g | 17.6 g | 3.1 g | 1 mg | 0 mg | 11.9 g | 0 g | 232 mg |
-| **Breakfast** |  | **$3.10** | **570** | **40.7 g** | **18.8 g** | **5.1 g** | **62.6 g** | **9.8 g** | **277 mg** | **565 mg** | **27.3 g** | **0 g** | **895 mg** |
+| Ingredient | Amount | Cost | Cal | Protein | Fat | Saturated fat | Carbs | Fiber | Sodium | Cholesterol | Total sugar | Potassium |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Costco organic brown eggs | 3 large | $0.92 | 210 | 18 g | 15 g | 4.5 g | 0 g | 0 g | 210 mg | 555 mg | 0 g | 210 mg |
+| Rolled oats | 1/2 cup dry (~40 g) | $0.07 | 150 | 5 g | 3 g | 0.5 g | 27 g | 4 g | 0 mg | 0 mg | 1 g | 150 mg |
+| Chobani non-fat Greek yogurt | 6 oz | $1.13 | 90 | 16 g | 0 g | 0 g | 6 g | 0 g | 65 mg | 10 mg | 6 g | 250 mg |
+| Frozen blueberries | 1/3 pint (~99 g) | $0.43 | 51 | 0.4 g | 0.6 g | 0.1 g | 12 g | 2.7 g | 1 mg | 0 mg | 8.4 g | 53 mg |
+| Navel orange | 1 medium (~140 g peeled) | $0.55 | 69 | 1.3 g | 0.2 g | 0 g | 17.6 g | 3.1 g | 1 mg | 0 mg | 11.9 g | 232 mg |
+| **Breakfast** |  | **$3.10** | **570** | **40.7 g** | **18.8 g** | **5.1 g** | **62.6 g** | **9.8 g** | **277 mg** | **565 mg** | **27.3 g** | **895 mg** |
 
 ### Drinks and supplements
 
-| Item | Daily serving | Cost | Cal | Nutrition | Saturated fat | Fiber | Sodium | Cholesterol | Total sugar | Added sugar | Potassium |
-|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|
-| Folgers black coffee | 1 cup (8 fl oz) | $0.07 | 2 | ~95 mg caffeine | 0 g | 0 g | 5 mg | 0 mg | 0 g | 0 g | 116 mg |
-| Thorne Super EPA | 1 softgel | $0.46 | 10 | 1 g fat, including 813 mg omega-3s (425 mg EPA and 270 mg DHA) | ~0 g | 0 g | — | — | — | — | — |
-| Thorne Creatine | 1 scoop | $0.44 | ~0 | 5 g creatine monohydrate | 0 g | 0 g | — | — | — | — | — |
-| Sports Research D3 + K2 | 1 softgel | $0.19 | ~0 | 125 mcg D3 (5,000 IU) and 100 mcg K2 (MK-7) | ~0 g | 0 g | — | — | — | — | — |
-| **Daily total** |  | **$1.16** | **12** | **0 g protein, 1 g fat, 0 g carbs** | **~0 g** | **0 g** | **5 mg** | **0 mg** | **0 g** | **0 g** | **116 mg** |
+| Item | Daily serving | Cost | Cal | Nutrition | Saturated fat | Fiber | Sodium | Cholesterol | Total sugar | Potassium |
+|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| Folgers black coffee | 1 cup (8 fl oz) | $0.07 | 2 | ~95 mg caffeine | 0 g | 0 g | 5 mg | 0 mg | 0 g | 116 mg |
+| Thorne Super EPA | 1 softgel | $0.46 | 10 | 1 g fat, including 813 mg omega-3s (425 mg EPA and 270 mg DHA) | ~0 g | 0 g | — | — | — | — |
+| Thorne Creatine | 1 scoop | $0.44 | ~0 | 5 g creatine monohydrate | 0 g | 0 g | — | — | — | — |
+| Sports Research D3 + K2 | 1 softgel | $0.19 | ~0 | 125 mcg D3 (5,000 IU) and 100 mcg K2 (MK-7) | ~0 g | 0 g | — | — | — | — |
+| **Daily total** |  | **$1.16** | **12** | **0 g protein, 1 g fat, 0 g carbs** | **~0 g** | **0 g** | **5 mg** | **0 mg** | **0 g** | **116 mg** |
 
 A dash means the supplement label leaves that nutrient out. I include only the listed amounts in the totals.
 
@@ -64,51 +64,51 @@ I add 3 eggs at dinner on beef, chicken and ribeye days.
 
 #### Beef rice bowl
 
-| Ingredient | Amount | Cost | Cal | Protein | Fat | Saturated fat | Carbs | Fiber | Sodium | Cholesterol | Total sugar | Added sugar | Potassium |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 90/10 ground beef | ~7.6 oz (215 g) | $3.00 | 436 | 53.9 g | 23.1 g | 9 g | 0 g | 0 g | 166 mg | 179 mg | 0 g | 0 g | 780 mg |
-| Jasmine rice | 1 cup cooked | $0.13 | 181 | 4 g | 1 g | 0.2 g | 39 g | 1 g | 2 mg | 0 mg | 0 g | 0 g | 49 mg |
-| Mixed vegetables | 1 cup (112 g) | $0.50 | 66 | 2.6 g | 0 g | 0 g | 13.1 g | 4 g | 40 mg | 0 mg | 4 g | 0 g | 198 mg |
-| Avocado | 1/2 | $0.67 | 120 | 1.5 g | 11 g | 1.5 g | 6.5 g | 5 g | 6 mg | 0 mg | 0.2 g | 0 g | 345 mg |
-| Olive oil | 1 tbsp | $0.71 | 120 | 0 g | 14 g | 2 g | 0 g | 0 g | 0 mg | 0 mg | 0 g | 0 g | 0 mg |
-| Eggs | 3 large at dinner | $0.93 | 210 | 18 g | 15 g | 4.5 g | 0 g | 0 g | 210 mg | 555 mg | 0 g | 0 g | 210 mg |
-| **Lunch** |  | **$5.01** | **923** | **62 g** | **49.1 g** | **12.7 g** | **58.6 g** | **10 g** | **214 mg** | **179 mg** | **4.2 g** | **0 g** | **1,372 mg** |
-| **Dinner** |  | **$5.94** | **1,133** | **80 g** | **64.1 g** | **17.2 g** | **58.6 g** | **10 g** | **424 mg** | **734 mg** | **4.2 g** | **0 g** | **1,582 mg** |
+| Ingredient | Amount | Cost | Cal | Protein | Fat | Saturated fat | Carbs | Fiber | Sodium | Cholesterol | Total sugar | Potassium |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 90/10 ground beef | ~7.6 oz (215 g) | $3.00 | 436 | 53.9 g | 23.1 g | 9 g | 0 g | 0 g | 166 mg | 179 mg | 0 g | 780 mg |
+| Jasmine rice | 1 cup cooked | $0.13 | 181 | 4 g | 1 g | 0.2 g | 39 g | 1 g | 2 mg | 0 mg | 0 g | 49 mg |
+| Mixed vegetables | 1 cup (112 g) | $0.50 | 66 | 2.6 g | 0 g | 0 g | 13.1 g | 4 g | 40 mg | 0 mg | 4 g | 198 mg |
+| Avocado | 1/2 | $0.67 | 120 | 1.5 g | 11 g | 1.5 g | 6.5 g | 5 g | 6 mg | 0 mg | 0.2 g | 345 mg |
+| Olive oil | 1 tbsp | $0.71 | 120 | 0 g | 14 g | 2 g | 0 g | 0 g | 0 mg | 0 mg | 0 g | 0 mg |
+| Eggs | 3 large at dinner | $0.93 | 210 | 18 g | 15 g | 4.5 g | 0 g | 0 g | 210 mg | 555 mg | 0 g | 210 mg |
+| **Lunch** |  | **$5.01** | **923** | **62 g** | **49.1 g** | **12.7 g** | **58.6 g** | **10 g** | **214 mg** | **179 mg** | **4.2 g** | **1,372 mg** |
+| **Dinner** |  | **$5.94** | **1,133** | **80 g** | **64.1 g** | **17.2 g** | **58.6 g** | **10 g** | **424 mg** | **734 mg** | **4.2 g** | **1,582 mg** |
 
 #### Chicken thigh rice bowl
 
 I use 12 bone-in, skin-on thighs from Whole Foods in week 2, four per chicken day.
 
-| Ingredient | Amount | Cost | Cal | Protein | Fat | Saturated fat | Carbs | Fiber | Sodium | Cholesterol | Total sugar | Added sugar | Potassium |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Chicken thighs | 2 (~12 oz raw, bone-in) | $4.49 | 410 | 41.1 g | 26 g | 7.3 g | 0 g | 0 g | 181 mg | 235 mg | 0 g | 0 g | 448 mg |
-| Jasmine rice | 1 cup cooked | $0.13 | 181 | 4 g | 1 g | 0.2 g | 39 g | 1 g | 2 mg | 0 mg | 0 g | 0 g | 49 mg |
-| Mixed vegetables | 1 cup (112 g) | $0.50 | 66 | 2.6 g | 0 g | 0 g | 13.1 g | 4 g | 40 mg | 0 mg | 4 g | 0 g | 198 mg |
-| Avocado | 1/2 | $0.67 | 120 | 1.5 g | 11 g | 1.5 g | 6.5 g | 5 g | 6 mg | 0 mg | 0.2 g | 0 g | 345 mg |
-| Olive oil | 1 tbsp | $0.71 | 120 | 0 g | 14 g | 2 g | 0 g | 0 g | 0 mg | 0 mg | 0 g | 0 g | 0 mg |
-| Eggs | 3 large at dinner | $0.93 | 210 | 18 g | 15 g | 4.5 g | 0 g | 0 g | 210 mg | 555 mg | 0 g | 0 g | 210 mg |
-| **Lunch** |  | **$6.50** | **897** | **49.2 g** | **52 g** | **11 g** | **58.6 g** | **10 g** | **229 mg** | **235 mg** | **4.2 g** | **0 g** | **1,040 mg** |
-| **Dinner** |  | **$7.43** | **1,107** | **67.2 g** | **67 g** | **15.5 g** | **58.6 g** | **10 g** | **439 mg** | **790 mg** | **4.2 g** | **0 g** | **1,250 mg** |
+| Ingredient | Amount | Cost | Cal | Protein | Fat | Saturated fat | Carbs | Fiber | Sodium | Cholesterol | Total sugar | Potassium |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Chicken thighs | 2 (~12 oz raw, bone-in) | $4.49 | 410 | 41.1 g | 26 g | 7.3 g | 0 g | 0 g | 181 mg | 235 mg | 0 g | 448 mg |
+| Jasmine rice | 1 cup cooked | $0.13 | 181 | 4 g | 1 g | 0.2 g | 39 g | 1 g | 2 mg | 0 mg | 0 g | 49 mg |
+| Mixed vegetables | 1 cup (112 g) | $0.50 | 66 | 2.6 g | 0 g | 0 g | 13.1 g | 4 g | 40 mg | 0 mg | 4 g | 198 mg |
+| Avocado | 1/2 | $0.67 | 120 | 1.5 g | 11 g | 1.5 g | 6.5 g | 5 g | 6 mg | 0 mg | 0.2 g | 345 mg |
+| Olive oil | 1 tbsp | $0.71 | 120 | 0 g | 14 g | 2 g | 0 g | 0 g | 0 mg | 0 mg | 0 g | 0 mg |
+| Eggs | 3 large at dinner | $0.93 | 210 | 18 g | 15 g | 4.5 g | 0 g | 0 g | 210 mg | 555 mg | 0 g | 210 mg |
+| **Lunch** |  | **$6.50** | **897** | **49.2 g** | **52 g** | **11 g** | **58.6 g** | **10 g** | **229 mg** | **235 mg** | **4.2 g** | **1,040 mg** |
+| **Dinner** |  | **$7.43** | **1,107** | **67.2 g** | **67 g** | **15.5 g** | **58.6 g** | **10 g** | **439 mg** | **790 mg** | **4.2 g** | **1,250 mg** |
 
 #### Ribeye
 
-| Ingredient | Amount | Cost | Cal | Protein | Fat | Saturated fat | Carbs | Fiber | Sodium | Cholesterol | Total sugar | Added sugar | Potassium |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Costco ribeye | 1 per meal (~10.7 oz raw) | $10.00 | 788 | 57 g | 61 g | 24.2 g | 0 g | 0 g | 129 mg | 190 mg | 0 g | 0 g | 874 mg |
-| Avocado | 1 at dinner | $1.34 | 240 | 3 g | 22 g | 3 g | 13 g | 10 g | 11 mg | 0 mg | 0.4 g | 0 g | 690 mg |
-| Eggs | 3 large at dinner | $0.93 | 210 | 18 g | 15 g | 4.5 g | 0 g | 0 g | 210 mg | 555 mg | 0 g | 0 g | 210 mg |
-| **Lunch** |  | **$10.00** | **788** | **57 g** | **61 g** | **24.2 g** | **0 g** | **0 g** | **129 mg** | **190 mg** | **0 g** | **0 g** | **874 mg** |
-| **Dinner** |  | **$12.27** | **1,238** | **78 g** | **98 g** | **31.7 g** | **13 g** | **10 g** | **350 mg** | **745 mg** | **0.4 g** | **0 g** | **1,774 mg** |
+| Ingredient | Amount | Cost | Cal | Protein | Fat | Saturated fat | Carbs | Fiber | Sodium | Cholesterol | Total sugar | Potassium |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Costco ribeye | 1 per meal (~10.7 oz raw) | $10.00 | 788 | 57 g | 61 g | 24.2 g | 0 g | 0 g | 129 mg | 190 mg | 0 g | 874 mg |
+| Avocado | 1 at dinner | $1.34 | 240 | 3 g | 22 g | 3 g | 13 g | 10 g | 11 mg | 0 mg | 0.4 g | 690 mg |
+| Eggs | 3 large at dinner | $0.93 | 210 | 18 g | 15 g | 4.5 g | 0 g | 0 g | 210 mg | 555 mg | 0 g | 210 mg |
+| **Lunch** |  | **$10.00** | **788** | **57 g** | **61 g** | **24.2 g** | **0 g** | **0 g** | **129 mg** | **190 mg** | **0 g** | **874 mg** |
+| **Dinner** |  | **$12.27** | **1,238** | **78 g** | **98 g** | **31.7 g** | **13 g** | **10 g** | **350 mg** | **745 mg** | **0.4 g** | **1,774 mg** |
 
 #### Salmon
 
-| Ingredient | Per meal | Cost | Cal | Protein | Fat | Saturated fat | Carbs | Fiber | Sodium | Cholesterol | Total sugar | Added sugar | Potassium |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Farmed Atlantic salmon | 8 oz raw | $5.50 | 472 | 46 g | 30 g | 6.9 g | 0 g | 0 g | 134 mg | 125 mg | 0 g | 0 g | 823 mg |
-| Jasmine rice | 1 cup cooked | $0.13 | 181 | 4 g | 1 g | 0.2 g | 39 g | 1 g | 2 mg | 0 mg | 0 g | 0 g | 49 mg |
-| Mixed vegetables | 1 cup (112 g) | $0.50 | 66 | 3 g | 0 g | 0 g | 13 g | 4 g | 40 mg | 0 mg | 4 g | 0 g | 198 mg |
-| Baked sweet potatoes | 2 medium | $0.50 | 205 | 5 g | 0.3 g | 0.1 g | 47 g | 7.5 g | 82 mg | 0 mg | 14.8 g | 0 g | 1,083 mg |
-| **Per meal** |  | **$6.63** | **924** | **58 g** | **31.3 g** | **7.2 g** | **99 g** | **12.5 g** | **258 mg** | **125 mg** | **18.8 g** | **0 g** | **2,153 mg** |
+| Ingredient | Per meal | Cost | Cal | Protein | Fat | Saturated fat | Carbs | Fiber | Sodium | Cholesterol | Total sugar | Potassium |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Farmed Atlantic salmon | 8 oz raw | $5.50 | 472 | 46 g | 30 g | 6.9 g | 0 g | 0 g | 134 mg | 125 mg | 0 g | 823 mg |
+| Jasmine rice | 1 cup cooked | $0.13 | 181 | 4 g | 1 g | 0.2 g | 39 g | 1 g | 2 mg | 0 mg | 0 g | 49 mg |
+| Mixed vegetables | 1 cup (112 g) | $0.50 | 66 | 3 g | 0 g | 0 g | 13 g | 4 g | 40 mg | 0 mg | 4 g | 198 mg |
+| Baked sweet potatoes | 2 medium | $0.50 | 205 | 5 g | 0.3 g | 0.1 g | 47 g | 7.5 g | 82 mg | 0 mg | 14.8 g | 1,083 mg |
+| **Per meal** |  | **$6.63** | **924** | **58 g** | **31.3 g** | **7.2 g** | **99 g** | **12.5 g** | **258 mg** | **125 mg** | **18.8 g** | **2,153 mg** |
 
 I bake 8 sweet potatoes a week.
 
@@ -168,7 +168,7 @@ I estimate each ribeye at $10, or about 10.7 oz raw at $14.99/lb. Salmon costs $
 
 Eggs cost $7.39 for 24 and oats cost $7.89 for 10 lb. Coffee costs $22.99 for about 340 cups. I estimate $41 for 90 fish oil softgels, $40 for 90 scoops of creatine and $29.99 for 160 D3 + K2 softgels.
 
-Total fat includes saturated fat. Carbs include fiber and total sugar. Total sugar includes added sugar. I round sugar and saturated fat to 0.1 g and sodium, cholesterol and potassium to 1 mg per serving. I calculate % DV before rounding the daily average. Monthly cost uses 52 weeks divided by 12.
+Total fat includes saturated fat. Carbs include fiber and total sugar. I round sugar and saturated fat to 0.1 g and sodium, cholesterol and potassium to 1 mg per serving. I calculate % DV before rounding the daily average. Monthly cost uses 52 weeks divided by 12.
 
 ### Sources
 

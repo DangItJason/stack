@@ -5,49 +5,90 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nutrition Stack — Jason Nguyen</title>
 <style>
-  body { background:#ffffff; color:#000000; font-family: "Times New Roman", Times, serif; font-size:16px; line-height:1.5; max-width:640px; margin:40px auto; padding:0 16px; }
-  a { color:#000000; }
+  body { background:white; color:black; font:16px/1.5 "Times New Roman", Times, serif; max-width:1040px; margin:40px auto; padding:0 16px; }
+  a { color:inherit; text-underline-offset:2px; }
   h1 { font-size:24px; margin-bottom:0; }
-  h2 { font-size:19px; margin-top:28px; }
+  h2 { font-size:19px; margin-top:28px; scroll-margin-top:14px; }
   h3 { font-size:16px; margin-bottom:2px; }
-  hr { border:0; border-top:1px solid #000000; margin:20px 0; }
-  table { border-collapse:collapse; margin:10px 0; width:100%; }
-  th, td { border:1px solid #000000; padding:3px 8px; text-align:left; font-size:15px; }
-  td.n, th.n { text-align:right; }
-  tr.total td { font-weight:bold; }
-  td.n { white-space:nowrap; font-variant-numeric:tabular-nums; }
-  .meal th, .meal td { padding:3px 5px; }
+  hr { border:0; border-top:1px solid; margin:20px 0; }
+  nav { margin-top:6px; font-size:15px; }
+  nav a { white-space:nowrap; }
+  p { max-width:76ch; }
+  table { border-collapse:collapse; margin:10px 0; width:100%; font-size:15px; line-height:1.4; font-variant-numeric:tabular-nums; }
+  th, td { border:1px solid; padding:5px 6px; text-align:left; }
+  th[scope=row] { font-weight:normal; }
+  thead th { background:#f5f5f5; }
+  .n { text-align:right; }
+  td.n { white-space:nowrap; }
+  .total > *, .total > th[scope=row] { font-weight:bold; background:#fafafa; }
+  .nutrition th[scope=row] { min-width:6em; }
+  .nutrition td[data-label="Nutrition"] { min-width:11em; }
   details { margin:14px 0; }
   summary { font-weight:bold; cursor:pointer; }
-  .servings td { vertical-align:top; }
-  .servings td:nth-child(5):not(.n) { overflow-wrap:anywhere; }
-  p.small { font-size:14px; color:#555555; }
-  @media (max-width: 590px) {
-    body { padding:0 10px; }
-    th, td, .meal th, .meal td { padding:4px 3px; font-size:14px; }
+  .small, .scroll-note { font-size:14px; color:#505050; }
+  .scroll-note { display:none; }
+  .micro-wrap { container-type:inline-size; overflow-x:auto; margin:14px 0; }
+  .micro { margin:0; border-collapse:separate; border-spacing:0; border-top:1px solid; border-left:1px solid; }
+  .micro :is(th,td) { border-width:0 1px 1px 0; line-height:1.3; }
+  .micro :is(th,td):not(:first-child) { text-align:right; }
+  .micro th[scope=row] { position:sticky; left:0; background:white; }
+  .micro th span { color:#555; font-size:0.93em; white-space:nowrap; }
+  .micro .group th { background:#f5f5f5; }
+  .micro tr > :nth-child(4) { border-right:2px solid; font-weight:bold; }
+  @media (max-width:1000px) {
+    .nutrition { font-size:14px; }
+    th, td { padding:5px 4px; }
   }
-  /* Keep the price beside the portion by stacking the serving under its name. */
-  @media (max-width: 500px) {
-    .meal, .meal tbody, .servings, .servings tbody { display:block; }
-    .meal, .servings { border-top:1px solid; border-left:1px solid; box-sizing:border-box; font-size:14px; }
-    .meal tr { display:grid; grid-template-columns:minmax(0,1fr) 3.45em 2.65em 3.6em 2.9em 2.9em 3.1em 2.8em; }
-    .servings tr { display:grid; grid-template-columns:1fr 3.4em 2.4em 1.5fr 2.9em 2.8em; }
-    :is(.meal,.servings) :is(td,th) { border-width:0 1px 1px 0; align-content:center; padding:4px 2px; }
-    :is(.meal,.servings) tr:not(.total) > :first-child { border-bottom:none; padding-bottom:0; overflow-wrap:anywhere; }
-    :is(.meal,.servings) tr:not(.total) > :nth-child(2) { grid-area:2/1; padding-top:0; color:#555; font-weight:normal; }
-    :is(.meal,.servings) tr:not(.total) > :nth-child(n+3) { grid-row:1/3; }
+  /* On phones, keep the price next to the portion and label every nutrient. */
+  @media (max-width:879px) {
+    body { max-width:640px; margin:20px auto; padding:0 12px; }
+    .nutrition, .nutrition tbody { display:block; }
+    .nutrition thead { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); }
+    .nutrition tr { display:grid; grid-template-columns:repeat(30,minmax(0,1fr)); border:1px solid; border-bottom:0; }
+    .nutrition tr:last-child { border-bottom:1px solid; }
+    .nutrition :is(th,td) { grid-column:span 5; border:0; padding:4px 1px; }
+    .nutrition th[scope=row] { grid-column:span 13; min-width:0; font-weight:bold; padding:6px; }
+    .nutrition :is(td,th):not([data-label]) { align-content:center; background:#f5f5f5; font-size:15px; }
+    .nutrition td:not(.n):not([data-label]) { grid-column:span 11; padding-left:4px; }
+    .nutrition .n:not([data-label]) { grid-column:span 6; font-weight:bold; padding-right:6px; }
+    .nutrition :is(th[colspan],.days th[scope=row]) { grid-column:span 24; }
+    .nutrition td[data-label] { text-align:center; border-top:1px solid #ccc; }
+    .nutrition td[data-label]::before { content:attr(data-label); display:block; color:#4b4b4b; font-size:13px; font-weight:normal; }
+    .nutrition td:nth-last-child(-n+5) { grid-column:span 6; }
+    .servings td[data-label="Nutrition"] { grid-column:span 15; min-width:0; }
+    .nutrition .total > :not([data-label]) { background:#e8e8e8; }
+
+    .micro { min-width:620px; font-size:14px; }
+    .micro th[scope=row] { width:145px; }
   }
-  @media (max-width: 389px) {
-    body { padding:0 6px; }
-    .meal, .servings { font-size:13px; }
-    th, td, .meal th, .meal td { padding:4px 2px; font-size:13px; }
+  @media (max-width:644px) {
+    .scroll-note { display:block; }
+    .micro th span { display:block; }
+    .micro thead th:first-child { position:sticky; left:0; }
+    .micro .group th { text-align:left; }
+    /* The first pane ends at % DV. Keep the nutrient label visible when scrolling. */
+    @supports (width:1cqw) {
+      .micro { width:167cqw; min-width:0; table-layout:fixed; }
+      .micro col:nth-child(1) { width:33cqw; }
+      .micro col:nth-child(2), .micro col:nth-child(3) { width:24cqw; }
+      .micro col:nth-child(4) { width:calc(19cqw - 1px); }
+      .micro th[scope=row] { width:auto; }
+    }
   }
-  @media (max-width: 354px) {
-    body { padding:0 4px; }
-    .meal { font-size:12px; }
-    .meal tr { grid-template-columns:minmax(0,1fr) 3.15em 2.65em 3.55em 2.75em 2.75em 2.9em 2.75em; }
-    .meal :is(td,th) { font-size:12px; padding:4px 1px; }
-    th, td { padding:4px 1px; }
+  @media (max-width:479px) {
+    body { padding:0 8px; }
+    table { font-size:14px; }
+    th, td { padding:4px 3px; }
+
+    .nutrition td[data-label]::before { font-size:12px; }
+    .nutrition td[data-label="Cholesterol"]::before, .nutrition td[data-label="Added sugar"]::before { letter-spacing:-0.15px; }
+  }
+  @media (max-width:359px) {
+    table, .nutrition { font-size:13px; }
+    body { padding:0 5px; }
+    .nutrition td[data-label]::before { font-size:11px; }
+    .nutrition :is(td,th):not([data-label]) { font-size:14px; }
+    .micro { font-size:13px; }
   }
 </style>
 </head>
@@ -55,6 +96,7 @@
 
 <p><a href="index.html">&larr; Back to Stack</a></p>
 <h1>Nutrition Stack</h1>
+<nav aria-label="Nutrition sections"><a href="#daily">Daily totals</a> &middot; <a href="#breakfast">Breakfast</a> &middot; <a href="#drinks">Drinks and supplements</a> &middot; <a href="#meals">Lunch and dinner</a> &middot; <a href="#micronutrients">Micronutrients</a></nav>
 <p>I eat the same main dish for lunch and dinner. My rice bowls alternate between beef one week and chicken the next.</p>
 
 <h2>Two-week rotation</h2>
@@ -65,109 +107,266 @@
 <tr><td>2 days</td><td>Salmon</td><td class="n">$35.04</td><td>Salmon</td><td class="n">$35.04</td></tr>
 <tr class="total"><td>7 days</td><td>Total</td><td class="n">$133.73</td><td>Total</td><td class="n">$142.67</td></tr>
 </table>
-<p>Each cost covers all meals, drinks and supplements for the days shown.</p>
+<p class="small">Each cost covers all meals, drinks and supplements for the days shown.</p>
 
-<h2>Estimated daily nutrition and cost</h2>
-<table aria-label="Estimated daily nutrition and cost">
-<tr><th scope="col">Day</th><th class="n" scope="col">Cost</th><th class="n" scope="col">Cal</th><th class="n" scope="col">Protein</th><th class="n" scope="col">Fat</th><th class="n" scope="col" aria-label="Saturated fat">Sat. fat</th><th class="n" scope="col">Carbs</th><th class="n" scope="col">Fiber</th></tr>
-<tr><td>Beef</td><td class="n">$15.21</td><td class="n">2,638</td><td class="n">182 g</td><td class="n">133 g</td><td class="n">35 g</td><td class="n">180 g</td><td class="n">29.8 g</td></tr>
-<tr><td>Chicken</td><td class="n">$18.19</td><td class="n">2,586</td><td class="n">156 g</td><td class="n">139 g</td><td class="n">31.6 g</td><td class="n">180 g</td><td class="n">29.8 g</td></tr>
-<tr><td>Ribeye</td><td class="n">$26.53</td><td class="n">2,608</td><td class="n">175 g</td><td class="n">179 g</td><td class="n">61 g</td><td class="n">76 g</td><td class="n">19.8 g</td></tr>
-<tr><td>Salmon</td><td class="n">$17.52</td><td class="n">2,430</td><td class="n">156 g</td><td class="n">82 g</td><td class="n">19.5 g</td><td class="n">261 g</td><td class="n">34.8 g</td></tr>
-<tr class="total"><td>Daily average</td><td class="n">$19.74</td><td class="n">2,559</td><td class="n">167 g</td><td class="n">133 g</td><td class="n">37.3 g</td><td class="n">173 g</td><td class="n">28.4 g</td></tr>
-</table>
-<p class="small">The daily average covers all 14 days. Total fat includes saturated fat. Carbs include fiber.</p>
+<h2 id="daily">Estimated daily nutrition and cost</h2>
+<table class="nutrition days" aria-label="Daily nutrition and cost">
+<thead><tr>
+<th scope="col">Day</th>
+<th scope="col" class="n">Cost</th>
+<th scope="col" class="n">Cal</th>
+<th scope="col" class="n">Protein</th>
+<th scope="col" class="n">Fat</th>
+<th scope="col" class="n" aria-label="Saturated fat">Sat. fat</th>
+<th scope="col" class="n">Carbs</th>
+<th scope="col" class="n">Fiber</th>
+<th scope="col" class="n">Sodium</th>
+<th scope="col" class="n">Cholesterol</th>
+<th scope="col" class="n">Total sugar</th>
+<th scope="col" class="n">Added sugar</th>
+<th scope="col" class="n">Potassium</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Beef</th><td class="n">$15.21</td><td class="n" data-label="Cal">2,638</td><td class="n" data-label="Protein">183 g</td><td class="n" data-label="Fat">133 g</td><td class="n" data-label="Sat. fat">35 g</td><td class="n" data-label="Carbs">180 g</td><td class="n" data-label="Fiber">29.8 g</td><td class="n" data-label="Sodium">920 mg</td><td class="n" data-label="Cholesterol">1,478 mg</td><td class="n" data-label="Total sugar">35.7 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">3,965 mg</td></tr>
+<tr><th scope="row">Chicken</th><td class="n">$18.19</td><td class="n" data-label="Cal">2,586</td><td class="n" data-label="Protein">157 g</td><td class="n" data-label="Fat">139 g</td><td class="n" data-label="Sat. fat">31.6 g</td><td class="n" data-label="Carbs">180 g</td><td class="n" data-label="Fiber">29.8 g</td><td class="n" data-label="Sodium">950 mg</td><td class="n" data-label="Cholesterol">1,590 mg</td><td class="n" data-label="Total sugar">35.7 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">3,301 mg</td></tr>
+<tr><th scope="row">Ribeye</th><td class="n">$26.53</td><td class="n" data-label="Cal">2,608</td><td class="n" data-label="Protein">176 g</td><td class="n" data-label="Fat">179 g</td><td class="n" data-label="Sat. fat">61 g</td><td class="n" data-label="Carbs">76 g</td><td class="n" data-label="Fiber">19.8 g</td><td class="n" data-label="Sodium">761 mg</td><td class="n" data-label="Cholesterol">1,500 mg</td><td class="n" data-label="Total sugar">27.7 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">3,659 mg</td></tr>
+<tr><th scope="row">Salmon</th><td class="n">$17.52</td><td class="n" data-label="Cal">2,430</td><td class="n" data-label="Protein">157 g</td><td class="n" data-label="Fat">82 g</td><td class="n" data-label="Sat. fat">19.5 g</td><td class="n" data-label="Carbs">261 g</td><td class="n" data-label="Fiber">34.8 g</td><td class="n" data-label="Sodium">798 mg</td><td class="n" data-label="Cholesterol">815 mg</td><td class="n" data-label="Total sugar">64.9 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">5,317 mg</td></tr>
+<tr class="total"><th scope="row">Daily average</th><td class="n">$19.74</td><td class="n" data-label="Cal">2,559</td><td class="n" data-label="Protein">168 g</td><td class="n" data-label="Fat">133 g</td><td class="n" data-label="Sat. fat">37.3 g</td><td class="n" data-label="Carbs">173 g</td><td class="n" data-label="Fiber">28.4 g</td><td class="n" data-label="Sodium">846 mg</td><td class="n" data-label="Cholesterol">1,319 mg</td><td class="n" data-label="Total sugar">41.8 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">4,122 mg</td></tr>
+</tbody></table>
+<p class="small">The average covers 14 days. Sodium excludes added salt and sauces.</p>
 <p class="small"><b>$276.40</b> for two weeks, or about <b>$138.20 a week</b> and <b>$599 a month</b>.</p>
 
 <hr>
-<h2>Breakfast</h2>
-<p>I mix the oats, yogurt and blueberries the night before. Morning coffee is listed under drinks.</p>
-<table class="meal" aria-label="Breakfast without coffee">
-<tr><th scope="col">Ingredient</th><th scope="col">Amount</th><th class="n" scope="col">Cost</th><th class="n" scope="col">Cal</th><th class="n" scope="col">Protein</th><th class="n" scope="col">Fat</th><th class="n" scope="col" aria-label="Saturated fat">Sat. fat</th><th class="n" scope="col">Carbs</th><th class="n" scope="col">Fiber</th></tr>
-<tr><td>Costco organic brown eggs</td><td>3 large</td><td class="n">$0.92</td><td class="n">210</td><td class="n">18 g</td><td class="n">15 g</td><td class="n">4.5 g</td><td class="n">0 g</td><td class="n">0 g</td></tr>
-<tr><td>Rolled oats</td><td>1/2 cup dry (~40&nbsp;g)</td><td class="n">$0.07</td><td class="n">150</td><td class="n">5 g</td><td class="n">3 g</td><td class="n">0.5 g</td><td class="n">27 g</td><td class="n">4 g</td></tr>
-<tr><td>Chobani non-fat Greek yogurt</td><td>6 oz</td><td class="n">$1.13</td><td class="n">90</td><td class="n">15 g</td><td class="n">0 g</td><td class="n">0 g</td><td class="n">6 g</td><td class="n">0 g</td></tr>
-<tr><td>Frozen blueberries</td><td>1/3 pint (~99&nbsp;g)</td><td class="n">$0.43</td><td class="n">51</td><td class="n">0.4 g</td><td class="n">0.6 g</td><td class="n">0.1 g</td><td class="n">12 g</td><td class="n">2.7 g</td></tr>
-<tr><td>Navel orange</td><td>1 medium (~140&nbsp;g peeled)</td><td class="n">$0.55</td><td class="n">69</td><td class="n">1.3 g</td><td class="n">0.2 g</td><td class="n">0 g</td><td class="n">17.6 g</td><td class="n">3.1 g</td></tr>
-<tr class="total"><td colspan="2">Breakfast</td><td class="n">$3.10</td><td class="n">570</td><td class="n">39.7 g</td><td class="n">18.8 g</td><td class="n">5.1 g</td><td class="n">62.6 g</td><td class="n">9.8 g</td></tr>
-</table>
+<h2 id="breakfast">Breakfast</h2>
+<p>I mix the oats, yogurt and blueberries the night before. I count coffee under drinks.</p>
+<table class="nutrition meal" aria-label="Breakfast without coffee">
+<thead><tr>
+<th scope="col">Ingredient</th>
+<th scope="col">Amount</th>
+<th scope="col" class="n">Cost</th>
+<th scope="col" class="n">Cal</th>
+<th scope="col" class="n">Protein</th>
+<th scope="col" class="n">Fat</th>
+<th scope="col" class="n" aria-label="Saturated fat">Sat. fat</th>
+<th scope="col" class="n">Carbs</th>
+<th scope="col" class="n">Fiber</th>
+<th scope="col" class="n">Sodium</th>
+<th scope="col" class="n">Cholesterol</th>
+<th scope="col" class="n">Total sugar</th>
+<th scope="col" class="n">Added sugar</th>
+<th scope="col" class="n">Potassium</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Costco organic brown eggs</th><td>3 large</td><td class="n">$0.92</td><td class="n" data-label="Cal">210</td><td class="n" data-label="Protein">18 g</td><td class="n" data-label="Fat">15 g</td><td class="n" data-label="Sat. fat">4.5 g</td><td class="n" data-label="Carbs">0 g</td><td class="n" data-label="Fiber">0 g</td><td class="n" data-label="Sodium">210 mg</td><td class="n" data-label="Cholesterol">555 mg</td><td class="n" data-label="Total sugar">0 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">210 mg</td></tr>
+<tr><th scope="row">Rolled oats</th><td>1/2 cup dry (~40&nbsp;g)</td><td class="n">$0.07</td><td class="n" data-label="Cal">150</td><td class="n" data-label="Protein">5 g</td><td class="n" data-label="Fat">3 g</td><td class="n" data-label="Sat. fat">0.5 g</td><td class="n" data-label="Carbs">27 g</td><td class="n" data-label="Fiber">4 g</td><td class="n" data-label="Sodium">0 mg</td><td class="n" data-label="Cholesterol">0 mg</td><td class="n" data-label="Total sugar">1 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">150 mg</td></tr>
+<tr><th scope="row">Chobani non-fat Greek yogurt</th><td>6&nbsp;oz</td><td class="n">$1.13</td><td class="n" data-label="Cal">90</td><td class="n" data-label="Protein">16 g</td><td class="n" data-label="Fat">0 g</td><td class="n" data-label="Sat. fat">0 g</td><td class="n" data-label="Carbs">6 g</td><td class="n" data-label="Fiber">0 g</td><td class="n" data-label="Sodium">65 mg</td><td class="n" data-label="Cholesterol">10 mg</td><td class="n" data-label="Total sugar">6 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">250 mg</td></tr>
+<tr><th scope="row">Frozen blueberries</th><td>1/3 pint (~99&nbsp;g)</td><td class="n">$0.43</td><td class="n" data-label="Cal">51</td><td class="n" data-label="Protein">0.4 g</td><td class="n" data-label="Fat">0.6 g</td><td class="n" data-label="Sat. fat">0.1 g</td><td class="n" data-label="Carbs">12 g</td><td class="n" data-label="Fiber">2.7 g</td><td class="n" data-label="Sodium">1 mg</td><td class="n" data-label="Cholesterol">0 mg</td><td class="n" data-label="Total sugar">8.4 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">53 mg</td></tr>
+<tr><th scope="row">Navel orange</th><td>1 medium (~140&nbsp;g peeled)</td><td class="n">$0.55</td><td class="n" data-label="Cal">69</td><td class="n" data-label="Protein">1.3 g</td><td class="n" data-label="Fat">0.2 g</td><td class="n" data-label="Sat. fat">0 g</td><td class="n" data-label="Carbs">17.6 g</td><td class="n" data-label="Fiber">3.1 g</td><td class="n" data-label="Sodium">1 mg</td><td class="n" data-label="Cholesterol">0 mg</td><td class="n" data-label="Total sugar">11.9 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">232 mg</td></tr>
+<tr class="total"><th scope="row" colspan="2">Breakfast</th><td class="n">$3.10</td><td class="n" data-label="Cal">570</td><td class="n" data-label="Protein">40.7 g</td><td class="n" data-label="Fat">18.8 g</td><td class="n" data-label="Sat. fat">5.1 g</td><td class="n" data-label="Carbs">62.6 g</td><td class="n" data-label="Fiber">9.8 g</td><td class="n" data-label="Sodium">277 mg</td><td class="n" data-label="Cholesterol">565 mg</td><td class="n" data-label="Total sugar">27.3 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">895 mg</td></tr>
+</tbody></table>
 
-<h2>Drinks and supplements</h2>
-<table class="servings" aria-label="Daily drinks and supplements">
-<tr><th scope="col">Item</th><th scope="col">Daily serving</th><th class="n" scope="col">Cost</th><th class="n" scope="col">Cal</th><th scope="col">Nutrition</th><th class="n" scope="col" aria-label="Saturated fat">Sat. fat</th><th class="n" scope="col">Fiber</th></tr>
-<tr><td>Folgers black coffee</td><td>1 cup (8&nbsp;fl&nbsp;oz)</td><td class="n">$0.07</td><td class="n">2</td><td>~95 mg caffeine</td><td class="n">0 g</td><td class="n">0 g</td></tr>
-<tr><td>Thorne Super EPA</td><td>1 softgel</td><td class="n">$0.46</td><td class="n">10</td><td>1 g fat, including 813 mg omega-3s (425 mg EPA and 270 mg DHA)</td><td class="n">~0 g</td><td class="n">0 g</td></tr>
-<tr><td>Thorne Creatine</td><td>1 scoop</td><td class="n">$0.44</td><td class="n">~0</td><td>5 g creatine monohydrate</td><td class="n">0 g</td><td class="n">0 g</td></tr>
-<tr><td>Sports Research D3 + K2</td><td>1 softgel</td><td class="n">$0.19</td><td class="n">~0</td><td>125 mcg D3 (5,000 IU) and 100 mcg K2 (MK-7)</td><td class="n">~0 g</td><td class="n">0 g</td></tr>
-<tr class="total"><td colspan="2">Daily total</td><td class="n">$1.16</td><td class="n">12</td><td>0 g protein, 1 g fat, 0 g carbs</td><td class="n">~0 g</td><td class="n">0 g</td></tr>
-</table>
-<p class="small">I count one D3 + K2 softgel daily and treat unlisted nutrients on supplement labels as zero.</p>
+<h2 id="drinks">Drinks and supplements</h2>
+<table class="nutrition servings" aria-label="Daily drinks and supplements">
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col">Daily serving</th>
+<th scope="col" class="n">Cost</th>
+<th scope="col" class="n">Cal</th>
+<th scope="col">Nutrition</th>
+<th scope="col" class="n" aria-label="Saturated fat">Sat. fat</th>
+<th scope="col" class="n">Fiber</th>
+<th scope="col" class="n">Sodium</th>
+<th scope="col" class="n">Cholesterol</th>
+<th scope="col" class="n">Total sugar</th>
+<th scope="col" class="n">Added sugar</th>
+<th scope="col" class="n">Potassium</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Folgers black coffee</th><td>1 cup (8&nbsp;fl&nbsp;oz)</td><td class="n">$0.07</td><td class="n" data-label="Cal">2</td><td data-label="Nutrition">~95 mg caffeine</td><td class="n" data-label="Sat. fat">0 g</td><td class="n" data-label="Fiber">0 g</td><td class="n" data-label="Sodium">5 mg</td><td class="n" data-label="Cholesterol">0 mg</td><td class="n" data-label="Total sugar">0 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">116 mg</td></tr>
+<tr><th scope="row">Thorne Super EPA</th><td>1 softgel</td><td class="n">$0.46</td><td class="n" data-label="Cal">10</td><td data-label="Nutrition">1 g fat, including 813 mg omega-3s (425 mg EPA and 270 mg DHA)</td><td class="n" data-label="Sat. fat">~0 g</td><td class="n" data-label="Fiber">0 g</td><td class="n" data-label="Sodium">—</td><td class="n" data-label="Cholesterol">—</td><td class="n" data-label="Total sugar">—</td><td class="n" data-label="Added sugar">—</td><td class="n" data-label="Potassium">—</td></tr>
+<tr><th scope="row">Thorne Creatine</th><td>1 scoop</td><td class="n">$0.44</td><td class="n" data-label="Cal">~0</td><td data-label="Nutrition">5 g creatine monohydrate</td><td class="n" data-label="Sat. fat">0 g</td><td class="n" data-label="Fiber">0 g</td><td class="n" data-label="Sodium">—</td><td class="n" data-label="Cholesterol">—</td><td class="n" data-label="Total sugar">—</td><td class="n" data-label="Added sugar">—</td><td class="n" data-label="Potassium">—</td></tr>
+<tr><th scope="row">Sports Research D3 + K2</th><td>1 softgel</td><td class="n">$0.19</td><td class="n" data-label="Cal">~0</td><td data-label="Nutrition">125 mcg D3 (5,000 IU) and 100 mcg K2 (MK-7)</td><td class="n" data-label="Sat. fat">~0 g</td><td class="n" data-label="Fiber">0 g</td><td class="n" data-label="Sodium">—</td><td class="n" data-label="Cholesterol">—</td><td class="n" data-label="Total sugar">—</td><td class="n" data-label="Added sugar">—</td><td class="n" data-label="Potassium">—</td></tr>
+<tr class="total"><th scope="row" colspan="2">Daily total</th><td class="n">$1.16</td><td class="n" data-label="Cal">12</td><td data-label="Nutrition">0 g protein, 1 g fat, 0 g carbs</td><td class="n" data-label="Sat. fat">~0 g</td><td class="n" data-label="Fiber">0 g</td><td class="n" data-label="Sodium">5 mg</td><td class="n" data-label="Cholesterol">0 mg</td><td class="n" data-label="Total sugar">0 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">116 mg</td></tr>
+</tbody></table>
+<p class="small">A dash means the supplement label leaves that nutrient out. I include only the listed amounts in the totals.</p>
 
 <hr>
-<h2>Lunch and dinner</h2>
+<h2 id="meals">Lunch and dinner</h2>
 <p>I add 3 eggs at dinner on beef, chicken and ribeye days.</p>
 
 <h3>Beef rice bowl</h3>
-<table class="meal" aria-label="Beef rice bowl">
-<tr><th scope="col">Ingredient</th><th scope="col">Amount</th><th class="n" scope="col">Cost</th><th class="n" scope="col">Cal</th><th class="n" scope="col">Protein</th><th class="n" scope="col">Fat</th><th class="n" scope="col" aria-label="Saturated fat">Sat. fat</th><th class="n" scope="col">Carbs</th><th class="n" scope="col">Fiber</th></tr>
-<tr><td>90/10 ground beef</td><td>~7.6 oz (215 g)</td><td class="n">$3.00</td><td class="n">436</td><td class="n">53.9 g</td><td class="n">23.1 g</td><td class="n">9 g</td><td class="n">0 g</td><td class="n">0 g</td></tr>
-<tr><td>Jasmine rice</td><td>1 cup cooked</td><td class="n">$0.13</td><td class="n">181</td><td class="n">4 g</td><td class="n">1 g</td><td class="n">0.2 g</td><td class="n">39 g</td><td class="n">1 g</td></tr>
-<tr><td>Mixed vegetables</td><td>1 cup (112&nbsp;g)</td><td class="n">$0.50</td><td class="n">66</td><td class="n">2.6 g</td><td class="n">0 g</td><td class="n">0 g</td><td class="n">13.1 g</td><td class="n">4 g</td></tr>
-<tr><td>Avocado</td><td>1/2</td><td class="n">$0.67</td><td class="n">120</td><td class="n">1.5 g</td><td class="n">11 g</td><td class="n">1.5 g</td><td class="n">6.5 g</td><td class="n">5 g</td></tr>
-<tr><td>Olive oil</td><td>1 tbsp</td><td class="n">$0.71</td><td class="n">120</td><td class="n">0 g</td><td class="n">14 g</td><td class="n">2 g</td><td class="n">0 g</td><td class="n">0 g</td></tr>
-<tr><td>Eggs</td><td>3 large at dinner</td><td class="n">$0.93</td><td class="n">210</td><td class="n">18 g</td><td class="n">15 g</td><td class="n">4.5 g</td><td class="n">0 g</td><td class="n">0 g</td></tr>
-<tr class="total"><td colspan="2">Lunch</td><td class="n">$5.01</td><td class="n">923</td><td class="n">62 g</td><td class="n">49.1 g</td><td class="n">12.7 g</td><td class="n">58.6 g</td><td class="n">10 g</td></tr>
-<tr class="total"><td colspan="2">Dinner</td><td class="n">$5.94</td><td class="n">1,133</td><td class="n">80 g</td><td class="n">64.1 g</td><td class="n">17.2 g</td><td class="n">58.6 g</td><td class="n">10 g</td></tr>
-</table>
+<table class="nutrition meal" aria-label="Beef rice bowl">
+<thead><tr>
+<th scope="col">Ingredient</th>
+<th scope="col">Amount</th>
+<th scope="col" class="n">Cost</th>
+<th scope="col" class="n">Cal</th>
+<th scope="col" class="n">Protein</th>
+<th scope="col" class="n">Fat</th>
+<th scope="col" class="n" aria-label="Saturated fat">Sat. fat</th>
+<th scope="col" class="n">Carbs</th>
+<th scope="col" class="n">Fiber</th>
+<th scope="col" class="n">Sodium</th>
+<th scope="col" class="n">Cholesterol</th>
+<th scope="col" class="n">Total sugar</th>
+<th scope="col" class="n">Added sugar</th>
+<th scope="col" class="n">Potassium</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">90/10 ground beef</th><td>~7.6&nbsp;oz (215&nbsp;g)</td><td class="n">$3.00</td><td class="n" data-label="Cal">436</td><td class="n" data-label="Protein">53.9 g</td><td class="n" data-label="Fat">23.1 g</td><td class="n" data-label="Sat. fat">9 g</td><td class="n" data-label="Carbs">0 g</td><td class="n" data-label="Fiber">0 g</td><td class="n" data-label="Sodium">166 mg</td><td class="n" data-label="Cholesterol">179 mg</td><td class="n" data-label="Total sugar">0 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">780 mg</td></tr>
+<tr><th scope="row">Jasmine rice</th><td>1 cup cooked</td><td class="n">$0.13</td><td class="n" data-label="Cal">181</td><td class="n" data-label="Protein">4 g</td><td class="n" data-label="Fat">1 g</td><td class="n" data-label="Sat. fat">0.2 g</td><td class="n" data-label="Carbs">39 g</td><td class="n" data-label="Fiber">1 g</td><td class="n" data-label="Sodium">2 mg</td><td class="n" data-label="Cholesterol">0 mg</td><td class="n" data-label="Total sugar">0 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">49 mg</td></tr>
+<tr><th scope="row">Mixed vegetables</th><td>1 cup (112&nbsp;g)</td><td class="n">$0.50</td><td class="n" data-label="Cal">66</td><td class="n" data-label="Protein">2.6 g</td><td class="n" data-label="Fat">0 g</td><td class="n" data-label="Sat. fat">0 g</td><td class="n" data-label="Carbs">13.1 g</td><td class="n" data-label="Fiber">4 g</td><td class="n" data-label="Sodium">40 mg</td><td class="n" data-label="Cholesterol">0 mg</td><td class="n" data-label="Total sugar">4 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">198 mg</td></tr>
+<tr><th scope="row">Avocado</th><td>1/2</td><td class="n">$0.67</td><td class="n" data-label="Cal">120</td><td class="n" data-label="Protein">1.5 g</td><td class="n" data-label="Fat">11 g</td><td class="n" data-label="Sat. fat">1.5 g</td><td class="n" data-label="Carbs">6.5 g</td><td class="n" data-label="Fiber">5 g</td><td class="n" data-label="Sodium">6 mg</td><td class="n" data-label="Cholesterol">0 mg</td><td class="n" data-label="Total sugar">0.2 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">345 mg</td></tr>
+<tr><th scope="row">Olive oil</th><td>1 tbsp</td><td class="n">$0.71</td><td class="n" data-label="Cal">120</td><td class="n" data-label="Protein">0 g</td><td class="n" data-label="Fat">14 g</td><td class="n" data-label="Sat. fat">2 g</td><td class="n" data-label="Carbs">0 g</td><td class="n" data-label="Fiber">0 g</td><td class="n" data-label="Sodium">0 mg</td><td class="n" data-label="Cholesterol">0 mg</td><td class="n" data-label="Total sugar">0 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">0 mg</td></tr>
+<tr><th scope="row">Eggs</th><td>3 large at dinner</td><td class="n">$0.93</td><td class="n" data-label="Cal">210</td><td class="n" data-label="Protein">18 g</td><td class="n" data-label="Fat">15 g</td><td class="n" data-label="Sat. fat">4.5 g</td><td class="n" data-label="Carbs">0 g</td><td class="n" data-label="Fiber">0 g</td><td class="n" data-label="Sodium">210 mg</td><td class="n" data-label="Cholesterol">555 mg</td><td class="n" data-label="Total sugar">0 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">210 mg</td></tr>
+<tr class="total"><th scope="row" colspan="2">Lunch</th><td class="n">$5.01</td><td class="n" data-label="Cal">923</td><td class="n" data-label="Protein">62 g</td><td class="n" data-label="Fat">49.1 g</td><td class="n" data-label="Sat. fat">12.7 g</td><td class="n" data-label="Carbs">58.6 g</td><td class="n" data-label="Fiber">10 g</td><td class="n" data-label="Sodium">214 mg</td><td class="n" data-label="Cholesterol">179 mg</td><td class="n" data-label="Total sugar">4.2 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">1,372 mg</td></tr>
+<tr class="total"><th scope="row" colspan="2">Dinner</th><td class="n">$5.94</td><td class="n" data-label="Cal">1,133</td><td class="n" data-label="Protein">80 g</td><td class="n" data-label="Fat">64.1 g</td><td class="n" data-label="Sat. fat">17.2 g</td><td class="n" data-label="Carbs">58.6 g</td><td class="n" data-label="Fiber">10 g</td><td class="n" data-label="Sodium">424 mg</td><td class="n" data-label="Cholesterol">734 mg</td><td class="n" data-label="Total sugar">4.2 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">1,582 mg</td></tr>
+</tbody></table>
 
 <h3>Chicken thigh rice bowl</h3>
 <p>I use 12 bone-in, skin-on thighs from Whole Foods in week 2, four per chicken day.</p>
-<table class="meal" aria-label="Chicken thigh rice bowl">
-<tr><th scope="col">Ingredient</th><th scope="col">Amount</th><th class="n" scope="col">Cost</th><th class="n" scope="col">Cal</th><th class="n" scope="col">Protein</th><th class="n" scope="col">Fat</th><th class="n" scope="col" aria-label="Saturated fat">Sat. fat</th><th class="n" scope="col">Carbs</th><th class="n" scope="col">Fiber</th></tr>
-<tr><td>Chicken thighs</td><td>2 (~12 oz raw, bone-in)</td><td class="n">$4.49</td><td class="n">410</td><td class="n">41.1 g</td><td class="n">26 g</td><td class="n">7.3 g</td><td class="n">0 g</td><td class="n">0 g</td></tr>
-<tr><td>Jasmine rice</td><td>1 cup cooked</td><td class="n">$0.13</td><td class="n">181</td><td class="n">4 g</td><td class="n">1 g</td><td class="n">0.2 g</td><td class="n">39 g</td><td class="n">1 g</td></tr>
-<tr><td>Mixed vegetables</td><td>1 cup (112&nbsp;g)</td><td class="n">$0.50</td><td class="n">66</td><td class="n">2.6 g</td><td class="n">0 g</td><td class="n">0 g</td><td class="n">13.1 g</td><td class="n">4 g</td></tr>
-<tr><td>Avocado</td><td>1/2</td><td class="n">$0.67</td><td class="n">120</td><td class="n">1.5 g</td><td class="n">11 g</td><td class="n">1.5 g</td><td class="n">6.5 g</td><td class="n">5 g</td></tr>
-<tr><td>Olive oil</td><td>1 tbsp</td><td class="n">$0.71</td><td class="n">120</td><td class="n">0 g</td><td class="n">14 g</td><td class="n">2 g</td><td class="n">0 g</td><td class="n">0 g</td></tr>
-<tr><td>Eggs</td><td>3 large at dinner</td><td class="n">$0.93</td><td class="n">210</td><td class="n">18 g</td><td class="n">15 g</td><td class="n">4.5 g</td><td class="n">0 g</td><td class="n">0 g</td></tr>
-<tr class="total"><td colspan="2">Lunch</td><td class="n">$6.50</td><td class="n">897</td><td class="n">49.2 g</td><td class="n">52 g</td><td class="n">11 g</td><td class="n">58.6 g</td><td class="n">10 g</td></tr>
-<tr class="total"><td colspan="2">Dinner</td><td class="n">$7.43</td><td class="n">1,107</td><td class="n">67.2 g</td><td class="n">67 g</td><td class="n">15.5 g</td><td class="n">58.6 g</td><td class="n">10 g</td></tr>
-</table>
+<table class="nutrition meal" aria-label="Chicken thigh rice bowl">
+<thead><tr>
+<th scope="col">Ingredient</th>
+<th scope="col">Amount</th>
+<th scope="col" class="n">Cost</th>
+<th scope="col" class="n">Cal</th>
+<th scope="col" class="n">Protein</th>
+<th scope="col" class="n">Fat</th>
+<th scope="col" class="n" aria-label="Saturated fat">Sat. fat</th>
+<th scope="col" class="n">Carbs</th>
+<th scope="col" class="n">Fiber</th>
+<th scope="col" class="n">Sodium</th>
+<th scope="col" class="n">Cholesterol</th>
+<th scope="col" class="n">Total sugar</th>
+<th scope="col" class="n">Added sugar</th>
+<th scope="col" class="n">Potassium</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Chicken thighs</th><td>2 (~12&nbsp;oz raw, bone-in)</td><td class="n">$4.49</td><td class="n" data-label="Cal">410</td><td class="n" data-label="Protein">41.1 g</td><td class="n" data-label="Fat">26 g</td><td class="n" data-label="Sat. fat">7.3 g</td><td class="n" data-label="Carbs">0 g</td><td class="n" data-label="Fiber">0 g</td><td class="n" data-label="Sodium">181 mg</td><td class="n" data-label="Cholesterol">235 mg</td><td class="n" data-label="Total sugar">0 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">448 mg</td></tr>
+<tr><th scope="row">Jasmine rice</th><td>1 cup cooked</td><td class="n">$0.13</td><td class="n" data-label="Cal">181</td><td class="n" data-label="Protein">4 g</td><td class="n" data-label="Fat">1 g</td><td class="n" data-label="Sat. fat">0.2 g</td><td class="n" data-label="Carbs">39 g</td><td class="n" data-label="Fiber">1 g</td><td class="n" data-label="Sodium">2 mg</td><td class="n" data-label="Cholesterol">0 mg</td><td class="n" data-label="Total sugar">0 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">49 mg</td></tr>
+<tr><th scope="row">Mixed vegetables</th><td>1 cup (112&nbsp;g)</td><td class="n">$0.50</td><td class="n" data-label="Cal">66</td><td class="n" data-label="Protein">2.6 g</td><td class="n" data-label="Fat">0 g</td><td class="n" data-label="Sat. fat">0 g</td><td class="n" data-label="Carbs">13.1 g</td><td class="n" data-label="Fiber">4 g</td><td class="n" data-label="Sodium">40 mg</td><td class="n" data-label="Cholesterol">0 mg</td><td class="n" data-label="Total sugar">4 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">198 mg</td></tr>
+<tr><th scope="row">Avocado</th><td>1/2</td><td class="n">$0.67</td><td class="n" data-label="Cal">120</td><td class="n" data-label="Protein">1.5 g</td><td class="n" data-label="Fat">11 g</td><td class="n" data-label="Sat. fat">1.5 g</td><td class="n" data-label="Carbs">6.5 g</td><td class="n" data-label="Fiber">5 g</td><td class="n" data-label="Sodium">6 mg</td><td class="n" data-label="Cholesterol">0 mg</td><td class="n" data-label="Total sugar">0.2 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">345 mg</td></tr>
+<tr><th scope="row">Olive oil</th><td>1 tbsp</td><td class="n">$0.71</td><td class="n" data-label="Cal">120</td><td class="n" data-label="Protein">0 g</td><td class="n" data-label="Fat">14 g</td><td class="n" data-label="Sat. fat">2 g</td><td class="n" data-label="Carbs">0 g</td><td class="n" data-label="Fiber">0 g</td><td class="n" data-label="Sodium">0 mg</td><td class="n" data-label="Cholesterol">0 mg</td><td class="n" data-label="Total sugar">0 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">0 mg</td></tr>
+<tr><th scope="row">Eggs</th><td>3 large at dinner</td><td class="n">$0.93</td><td class="n" data-label="Cal">210</td><td class="n" data-label="Protein">18 g</td><td class="n" data-label="Fat">15 g</td><td class="n" data-label="Sat. fat">4.5 g</td><td class="n" data-label="Carbs">0 g</td><td class="n" data-label="Fiber">0 g</td><td class="n" data-label="Sodium">210 mg</td><td class="n" data-label="Cholesterol">555 mg</td><td class="n" data-label="Total sugar">0 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">210 mg</td></tr>
+<tr class="total"><th scope="row" colspan="2">Lunch</th><td class="n">$6.50</td><td class="n" data-label="Cal">897</td><td class="n" data-label="Protein">49.2 g</td><td class="n" data-label="Fat">52 g</td><td class="n" data-label="Sat. fat">11 g</td><td class="n" data-label="Carbs">58.6 g</td><td class="n" data-label="Fiber">10 g</td><td class="n" data-label="Sodium">229 mg</td><td class="n" data-label="Cholesterol">235 mg</td><td class="n" data-label="Total sugar">4.2 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">1,040 mg</td></tr>
+<tr class="total"><th scope="row" colspan="2">Dinner</th><td class="n">$7.43</td><td class="n" data-label="Cal">1,107</td><td class="n" data-label="Protein">67.2 g</td><td class="n" data-label="Fat">67 g</td><td class="n" data-label="Sat. fat">15.5 g</td><td class="n" data-label="Carbs">58.6 g</td><td class="n" data-label="Fiber">10 g</td><td class="n" data-label="Sodium">439 mg</td><td class="n" data-label="Cholesterol">790 mg</td><td class="n" data-label="Total sugar">4.2 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">1,250 mg</td></tr>
+</tbody></table>
 <p class="small">I estimate 6 oz per thigh at $5.99/lb for Bell &amp; Evans. The bones count toward the price. Nutrition is based on about 177 g of roasted meat and skin, or 52% of the raw weight.</p>
 
 <h3>Ribeye</h3>
-<table class="meal" aria-label="Ribeye lunch and dinner">
-<tr><th scope="col">Ingredient</th><th scope="col">Amount</th><th class="n" scope="col">Cost</th><th class="n" scope="col">Cal</th><th class="n" scope="col">Protein</th><th class="n" scope="col">Fat</th><th class="n" scope="col" aria-label="Saturated fat">Sat. fat</th><th class="n" scope="col">Carbs</th><th class="n" scope="col">Fiber</th></tr>
-<tr><td>Costco ribeye</td><td>1 per meal (~10.7 oz raw)</td><td class="n">$10.00</td><td class="n">788</td><td class="n">57 g</td><td class="n">61 g</td><td class="n">24.2 g</td><td class="n">0 g</td><td class="n">0 g</td></tr>
-<tr><td>Avocado</td><td>1 at dinner</td><td class="n">$1.34</td><td class="n">240</td><td class="n">3 g</td><td class="n">22 g</td><td class="n">3 g</td><td class="n">13 g</td><td class="n">10 g</td></tr>
-<tr><td>Eggs</td><td>3 large at dinner</td><td class="n">$0.93</td><td class="n">210</td><td class="n">18 g</td><td class="n">15 g</td><td class="n">4.5 g</td><td class="n">0 g</td><td class="n">0 g</td></tr>
-<tr class="total"><td colspan="2">Lunch</td><td class="n">$10.00</td><td class="n">788</td><td class="n">57 g</td><td class="n">61 g</td><td class="n">24.2 g</td><td class="n">0 g</td><td class="n">0 g</td></tr>
-<tr class="total"><td colspan="2">Dinner</td><td class="n">$12.27</td><td class="n">1,238</td><td class="n">78 g</td><td class="n">98 g</td><td class="n">31.7 g</td><td class="n">13 g</td><td class="n">10 g</td></tr>
-</table>
+<table class="nutrition meal" aria-label="Ribeye lunch and dinner">
+<thead><tr>
+<th scope="col">Ingredient</th>
+<th scope="col">Amount</th>
+<th scope="col" class="n">Cost</th>
+<th scope="col" class="n">Cal</th>
+<th scope="col" class="n">Protein</th>
+<th scope="col" class="n">Fat</th>
+<th scope="col" class="n" aria-label="Saturated fat">Sat. fat</th>
+<th scope="col" class="n">Carbs</th>
+<th scope="col" class="n">Fiber</th>
+<th scope="col" class="n">Sodium</th>
+<th scope="col" class="n">Cholesterol</th>
+<th scope="col" class="n">Total sugar</th>
+<th scope="col" class="n">Added sugar</th>
+<th scope="col" class="n">Potassium</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Costco ribeye</th><td>1 per meal (~10.7&nbsp;oz raw)</td><td class="n">$10.00</td><td class="n" data-label="Cal">788</td><td class="n" data-label="Protein">57 g</td><td class="n" data-label="Fat">61 g</td><td class="n" data-label="Sat. fat">24.2 g</td><td class="n" data-label="Carbs">0 g</td><td class="n" data-label="Fiber">0 g</td><td class="n" data-label="Sodium">129 mg</td><td class="n" data-label="Cholesterol">190 mg</td><td class="n" data-label="Total sugar">0 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">874 mg</td></tr>
+<tr><th scope="row">Avocado</th><td>1 at dinner</td><td class="n">$1.34</td><td class="n" data-label="Cal">240</td><td class="n" data-label="Protein">3 g</td><td class="n" data-label="Fat">22 g</td><td class="n" data-label="Sat. fat">3 g</td><td class="n" data-label="Carbs">13 g</td><td class="n" data-label="Fiber">10 g</td><td class="n" data-label="Sodium">11 mg</td><td class="n" data-label="Cholesterol">0 mg</td><td class="n" data-label="Total sugar">0.4 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">690 mg</td></tr>
+<tr><th scope="row">Eggs</th><td>3 large at dinner</td><td class="n">$0.93</td><td class="n" data-label="Cal">210</td><td class="n" data-label="Protein">18 g</td><td class="n" data-label="Fat">15 g</td><td class="n" data-label="Sat. fat">4.5 g</td><td class="n" data-label="Carbs">0 g</td><td class="n" data-label="Fiber">0 g</td><td class="n" data-label="Sodium">210 mg</td><td class="n" data-label="Cholesterol">555 mg</td><td class="n" data-label="Total sugar">0 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">210 mg</td></tr>
+<tr class="total"><th scope="row" colspan="2">Lunch</th><td class="n">$10.00</td><td class="n" data-label="Cal">788</td><td class="n" data-label="Protein">57 g</td><td class="n" data-label="Fat">61 g</td><td class="n" data-label="Sat. fat">24.2 g</td><td class="n" data-label="Carbs">0 g</td><td class="n" data-label="Fiber">0 g</td><td class="n" data-label="Sodium">129 mg</td><td class="n" data-label="Cholesterol">190 mg</td><td class="n" data-label="Total sugar">0 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">874 mg</td></tr>
+<tr class="total"><th scope="row" colspan="2">Dinner</th><td class="n">$12.27</td><td class="n" data-label="Cal">1,238</td><td class="n" data-label="Protein">78 g</td><td class="n" data-label="Fat">98 g</td><td class="n" data-label="Sat. fat">31.7 g</td><td class="n" data-label="Carbs">13 g</td><td class="n" data-label="Fiber">10 g</td><td class="n" data-label="Sodium">350 mg</td><td class="n" data-label="Cholesterol">745 mg</td><td class="n" data-label="Total sugar">0.4 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">1,774 mg</td></tr>
+</tbody></table>
 
 <h3>Salmon</h3>
-<table class="meal" aria-label="Salmon meal">
-<tr><th scope="col">Ingredient</th><th scope="col">Per meal</th><th class="n" scope="col">Cost</th><th class="n" scope="col">Cal</th><th class="n" scope="col">Protein</th><th class="n" scope="col">Fat</th><th class="n" scope="col" aria-label="Saturated fat">Sat. fat</th><th class="n" scope="col">Carbs</th><th class="n" scope="col">Fiber</th></tr>
-<tr><td>Farmed Atlantic salmon</td><td>8 oz raw</td><td class="n">$5.50</td><td class="n">472</td><td class="n">46 g</td><td class="n">30 g</td><td class="n">6.9 g</td><td class="n">0 g</td><td class="n">0 g</td></tr>
-<tr><td>Jasmine rice</td><td>1 cup cooked</td><td class="n">$0.13</td><td class="n">181</td><td class="n">4 g</td><td class="n">1 g</td><td class="n">0.2 g</td><td class="n">39 g</td><td class="n">1 g</td></tr>
-<tr><td>Mixed vegetables</td><td>1 cup (112&nbsp;g)</td><td class="n">$0.50</td><td class="n">66</td><td class="n">3 g</td><td class="n">0 g</td><td class="n">0 g</td><td class="n">13 g</td><td class="n">4 g</td></tr>
-<tr><td>Baked sweet potatoes</td><td>2 medium</td><td class="n">$0.50</td><td class="n">205</td><td class="n">5 g</td><td class="n">0.3 g</td><td class="n">0.1 g</td><td class="n">47 g</td><td class="n">7.5 g</td></tr>
-<tr class="total"><td colspan="2">Per meal</td><td class="n">$6.63</td><td class="n">924</td><td class="n">58 g</td><td class="n">31.3 g</td><td class="n">7.2 g</td><td class="n">99 g</td><td class="n">12.5 g</td></tr>
-</table>
+<table class="nutrition meal" aria-label="Salmon meal">
+<thead><tr>
+<th scope="col">Ingredient</th>
+<th scope="col">Per meal</th>
+<th scope="col" class="n">Cost</th>
+<th scope="col" class="n">Cal</th>
+<th scope="col" class="n">Protein</th>
+<th scope="col" class="n">Fat</th>
+<th scope="col" class="n" aria-label="Saturated fat">Sat. fat</th>
+<th scope="col" class="n">Carbs</th>
+<th scope="col" class="n">Fiber</th>
+<th scope="col" class="n">Sodium</th>
+<th scope="col" class="n">Cholesterol</th>
+<th scope="col" class="n">Total sugar</th>
+<th scope="col" class="n">Added sugar</th>
+<th scope="col" class="n">Potassium</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Farmed Atlantic salmon</th><td>8&nbsp;oz raw</td><td class="n">$5.50</td><td class="n" data-label="Cal">472</td><td class="n" data-label="Protein">46 g</td><td class="n" data-label="Fat">30 g</td><td class="n" data-label="Sat. fat">6.9 g</td><td class="n" data-label="Carbs">0 g</td><td class="n" data-label="Fiber">0 g</td><td class="n" data-label="Sodium">134 mg</td><td class="n" data-label="Cholesterol">125 mg</td><td class="n" data-label="Total sugar">0 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">823 mg</td></tr>
+<tr><th scope="row">Jasmine rice</th><td>1 cup cooked</td><td class="n">$0.13</td><td class="n" data-label="Cal">181</td><td class="n" data-label="Protein">4 g</td><td class="n" data-label="Fat">1 g</td><td class="n" data-label="Sat. fat">0.2 g</td><td class="n" data-label="Carbs">39 g</td><td class="n" data-label="Fiber">1 g</td><td class="n" data-label="Sodium">2 mg</td><td class="n" data-label="Cholesterol">0 mg</td><td class="n" data-label="Total sugar">0 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">49 mg</td></tr>
+<tr><th scope="row">Mixed vegetables</th><td>1 cup (112&nbsp;g)</td><td class="n">$0.50</td><td class="n" data-label="Cal">66</td><td class="n" data-label="Protein">3 g</td><td class="n" data-label="Fat">0 g</td><td class="n" data-label="Sat. fat">0 g</td><td class="n" data-label="Carbs">13 g</td><td class="n" data-label="Fiber">4 g</td><td class="n" data-label="Sodium">40 mg</td><td class="n" data-label="Cholesterol">0 mg</td><td class="n" data-label="Total sugar">4 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">198 mg</td></tr>
+<tr><th scope="row">Baked sweet potatoes</th><td>2 medium</td><td class="n">$0.50</td><td class="n" data-label="Cal">205</td><td class="n" data-label="Protein">5 g</td><td class="n" data-label="Fat">0.3 g</td><td class="n" data-label="Sat. fat">0.1 g</td><td class="n" data-label="Carbs">47 g</td><td class="n" data-label="Fiber">7.5 g</td><td class="n" data-label="Sodium">82 mg</td><td class="n" data-label="Cholesterol">0 mg</td><td class="n" data-label="Total sugar">14.8 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">1,083 mg</td></tr>
+<tr class="total"><th scope="row" colspan="2">Per meal</th><td class="n">$6.63</td><td class="n" data-label="Cal">924</td><td class="n" data-label="Protein">58 g</td><td class="n" data-label="Fat">31.3 g</td><td class="n" data-label="Sat. fat">7.2 g</td><td class="n" data-label="Carbs">99 g</td><td class="n" data-label="Fiber">12.5 g</td><td class="n" data-label="Sodium">258 mg</td><td class="n" data-label="Cholesterol">125 mg</td><td class="n" data-label="Total sugar">18.8 g</td><td class="n" data-label="Added sugar">0 g</td><td class="n" data-label="Potassium">2,153 mg</td></tr>
+</tbody></table>
 <p class="small">I bake 8 sweet potatoes a week.</p>
+
+<hr>
+<h2 id="micronutrients">Daily micronutrients</h2>
+<p>The average covers 3 beef days, 3 chicken days, 4 ribeye days and 4 salmon days. Each percentage compares my average with the FDA Daily Value (DV).</p>
+<p>The totals include one daily softgel with 125 mcg of vitamin D3 and 100 mcg of vitamin K2.</p>
+<p class="scroll-note">Scroll right for the breakdown by day.</p>
+<div class="micro-wrap" role="region" aria-label="Micronutrients by day" tabindex="0">
+<table class="micro" aria-label="Daily vitamins, minerals and choline">
+<colgroup><col><col><col><col><col span="4"></colgroup>
+<thead><tr><th scope="col">Nutrient</th><th scope="col">Daily avg.</th><th scope="col">FDA DV</th><th scope="col">% DV</th><th scope="col">Beef</th><th scope="col">Chicken</th><th scope="col">Ribeye</th><th scope="col">Salmon</th></tr></thead>
+<tbody>
+<tr class="group"><th colspan="8" scope="rowgroup">Minerals</th></tr>
+<tr><th scope="row">Calcium <span>(mg)</span></th><td>605</td><td>1,300</td><td>47%</td><td>638</td><td>606</td><td>506</td><td>680</td></tr>
+<tr><th scope="row">Iron <span>(mg)</span></th><td>17.6</td><td>18</td><td>98%</td><td>23.8</td><td>15.7</td><td>19.4</td><td>12.6</td></tr>
+<tr><th scope="row">Magnesium <span>(mg)</span></th><td>356</td><td>420</td><td>85%</td><td>358</td><td>337</td><td>278</td><td>448</td></tr>
+<tr><th scope="row">Potassium <span>(mg)</span></th><td>4,122</td><td>4,700</td><td>88%</td><td>3,965</td><td>3,301</td><td>3,659</td><td>5,317</td></tr>
+<tr><th scope="row">Sodium <span>(mg)</span></th><td>846</td><td>2,300</td><td>37%</td><td>920</td><td>950</td><td>761</td><td>798</td></tr>
+<tr><th scope="row">Phosphorus <span>(mg)</span></th><td>2,180</td><td>1,250</td><td>174%</td><td>2,279</td><td>2,115</td><td>2,026</td><td>2,310</td></tr>
+<tr><th scope="row">Zinc <span>(mg)</span></th><td>23.4</td><td>11</td><td>213%</td><td>37.1</td><td>16</td><td>32</td><td>10.1</td></tr>
+<tr><th scope="row">Copper <span>(mg)</span></th><td>1.41</td><td>0.9</td><td>156%</td><td>1.53</td><td>1.38</td><td>1.04</td><td>1.7</td></tr>
+<tr><th scope="row">Manganese <span>(mg)</span></th><td>4.17</td><td>2.3</td><td>181%</td><td>4.23</td><td>4.24</td><td>2</td><td>6.24</td></tr>
+<tr><th scope="row">Selenium <span>(mcg)</span></th><td>233</td><td>55</td><td>424%</td><td>232</td><td>232</td><td>262</td><td>206</td></tr>
+</tbody>
+<tbody>
+<tr class="group"><th colspan="8" scope="rowgroup">Vitamins and choline</th></tr>
+<tr><th scope="row">Vitamin A <span>(mcg RAE)</span></th><td>2,133</td><td>900</td><td>237%</td><td>1,003</td><td>1,047</td><td>541</td><td>5,385</td></tr>
+<tr><th scope="row">Vitamin C <span>(mg)</span></th><td>131.6</td><td>90</td><td>146%</td><td>107.4</td><td>107.4</td><td>100.2</td><td>199.4</td></tr>
+<tr><th scope="row">Vitamin D <span>(mcg)</span></th><td>144.9</td><td>20</td><td>724%</td><td>131</td><td>131.7</td><td>132.2</td><td>177.9</td></tr>
+<tr><th scope="row">Vitamin E <span>(mg)</span></th><td>14.2</td><td>15</td><td>95%</td><td>12.5</td><td>12.7</td><td>8.2</td><td>22.8</td></tr>
+<tr><th scope="row">Vitamin K <span>(mcg)</span></th><td>194.9</td><td>120</td><td>162%</td><td>223.3</td><td>230.2</td><td>158.8</td><td>183.1</td></tr>
+<tr><th scope="row">Thiamin (B1) <span>(mg)</span></th><td>1.41</td><td>1.2</td><td>118%</td><td>1</td><td>1.13</td><td>1.25</td><td>2.09</td></tr>
+<tr><th scope="row">Riboflavin (B2) <span>(mg)</span></th><td>3.42</td><td>1.3</td><td>263%</td><td>3.46</td><td>3.37</td><td>3.87</td><td>3</td></tr>
+<tr><th scope="row">Niacin (B3) <span>(mg NE)</span></th><td>65.8</td><td>16</td><td>411%</td><td>57.1</td><td>56.9</td><td>65.4</td><td>79.5</td></tr>
+<tr><th scope="row">Pantothenic acid (B5) <span>(mg)</span></th><td>14</td><td>5</td><td>281%</td><td>12.9</td><td>14.6</td><td>11.7</td><td>16.9</td></tr>
+<tr><th scope="row">Vitamin B6 <span>(mg)</span></th><td>3.9</td><td>1.7</td><td>229%</td><td>3.27</td><td>3.11</td><td>3.66</td><td>5.19</td></tr>
+<tr><th scope="row">Folate (B9) <span>(mcg DFE)</span></th><td>385</td><td>400</td><td>96%</td><td>432</td><td>412</td><td>365</td><td>351</td></tr>
+<tr><th scope="row">Vitamin B12 <span>(mcg)</span></th><td>13.69</td><td>2.4</td><td>570%</td><td>15.94</td><td>5.5</td><td>14.56</td><td>17.26</td></tr>
+<tr><th scope="row">Choline <span>(mg)</span></th><td>1,194</td><td>550</td><td>217%</td><td>1,376</td><td>1,267</td><td>1,217</td><td>981</td></tr>
+</tbody>
+</table>
+</div>
 
 <hr>
 <details>
 <summary>How I estimate nutrition and costs</summary>
+<p class="small">I use package labels and fill gaps with USDA data. I assume plain, unsweetened ingredients. Totals exclude unlisted oils, sauces, salt and snacks.</p>
+<p class="small">I use 170 g of plain nonfat Chobani yogurt, 140 g of cooked rice per cup and 75 g per half avocado. I use unsalted, unenriched white rice for the nutrients missing from the jasmine rice label.</p>
+<p class="small">For nutrients missing from the ribeye data, I use a similar boneless Choice cut. I estimate yogurt tryptophan from plain low-fat Greek yogurt.</p>
+<p class="small">Vitamin A uses retinol activity equivalents (RAE), folate uses dietary folate equivalents (DFE) and niacin uses niacin equivalents (NE), including 1 mg per 60 mg of tryptophan. I count vitamin K1 from food and K2 from the softgel.</p>
 <p class="small">The mixed vegetables have 4 g of fiber per cup (3 g per 3/4 cup on the label). I count 1 g of fiber per cup of jasmine rice and 10 g per avocado. I assume the frozen blueberries are unsweetened.</p>
 <p class="small">Six eggs cost about $1.85. I split that between breakfast ($0.92) and dinner ($0.93) to account for rounding.</p>
 <p class="small">I estimate $6 for 32 oz of yogurt and $7.79 for a 4 lb bag of frozen blueberries. A $36 pack of beef makes 12 bowls. I use the Wegmans cooked beef label (3.5 g saturated fat per 84 g) for the 215 g serving. The original weight may have been raw.</p>
 <p class="small">I estimate each ribeye at $10, or about 10.7 oz raw at $14.99/lb. Salmon costs $10.99/lb. Two sweet potatoes cost about $0.50 at $5.66 for 6.5 lb.</p>
 <p class="small">Eggs cost $7.39 for 24 and oats cost $7.89 for 10 lb. Coffee costs $22.99 for about 340 cups. I estimate $41 for 90 fish oil softgels, $40 for 90 scoops of creatine and $29.99 for 160 D3 + K2 softgels.</p>
-<p class="small">I round saturated fat to the nearest 0.1 g per ingredient. The average includes 3 beef days, 3 chicken days, 4 ribeye days and 4 salmon days. Monthly cost uses 52 weeks divided by 12. Totals exclude unlisted oils, sauces and snacks.</p>
+<p class="small">Total fat includes saturated fat. Carbs include fiber and total sugar. Total sugar includes added sugar. I round sugar and saturated fat to 0.1 g and sodium, cholesterol and potassium to 1 mg per serving. I calculate % DV before rounding the daily average. Monthly cost uses 52 weeks divided by 12.</p>
 </details>
 <details>
 <summary>Sources</summary>
+<p class="small"><b>Nutrition labels and Daily Values</b><br><a href="https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels">FDA Daily Values</a> &middot; <a href="https://chobani.com/products/yogurt-greek-nonfat-plain-large-size-tub">Chobani</a> &middot; <a href="https://www.target.com/p/-/A-13173299">Yogurt minerals</a> &middot; <a href="https://www.eatthismuch.com/calories/organic-eggs-24-large-grade-a-eggs-1723038">Eggs</a> &middot; <a href="https://www.eatthismuch.com/calories/whole-grain-rolled-oats-4203282">Oats</a> &middot; <a href="https://dsld.od.nih.gov/label/299954">D3 + K2 label</a> &middot; <a href="https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/">Niacin equivalents</a></p>
+<p class="small"><b>USDA breakfast and coffee</b><br><a href="https://fdc.nal.usda.gov/food-details/171287/nutrients">Eggs</a> &middot; <a href="https://fdc.nal.usda.gov/food-details/173904/nutrients">Oats</a> &middot; <a href="https://fdc.nal.usda.gov/food-details/170894/nutrients">Yogurt</a> &middot; <a href="https://fdc.nal.usda.gov/food-details/170903/nutrients">Yogurt tryptophan</a> &middot; <a href="https://fdc.nal.usda.gov/food-details/173950/nutrients">Blueberries</a> &middot; <a href="https://fdc.nal.usda.gov/food-details/169917/nutrients">Orange</a> &middot; <a href="https://fdc.nal.usda.gov/food-details/171890/nutrients">Coffee</a></p>
+<p class="small"><b>USDA lunch and dinner</b><br><a href="https://fdc.nal.usda.gov/food-details/171793/nutrients">Ground beef</a> &middot; <a href="https://fdc.nal.usda.gov/food-details/2646172/nutrients">Ribeye</a> &middot; <a href="https://fdc.nal.usda.gov/food-details/173393/nutrients">Comparable ribeye</a> &middot; <a href="https://fdc.nal.usda.gov/food-details/169757/nutrients">Rice</a> &middot; <a href="https://fdc.nal.usda.gov/food-details/170472/nutrients">Mixed vegetables</a> &middot; <a href="https://fdc.nal.usda.gov/food-details/171705/nutrients">Avocado</a> &middot; <a href="https://fdc.nal.usda.gov/food-details/171413/nutrients">Olive oil</a> &middot; <a href="https://fdc.nal.usda.gov/food-details/168483/nutrients">Sweet potato</a></p>
 <p class="small"><b>Saturated fat</b><br><a href="https://www.wegmans.com/shop/product/807140-Ground-Beef-9010">Ground beef</a> &middot; <a href="https://www.nutritionvalue.org/Jasmine_rice_591335_nutritional_value.html">Jasmine rice</a> &middot; <a href="https://blueprint.bryanjohnson.com/collections/bestsellers/products/extra-virgin-olive-oil">Olive oil</a> &middot; <a href="https://fdc.nal.usda.gov/food-details/175167/nutrients">Salmon</a></p>
 <p class="small"><b>Fiber</b><br><a href="https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR27/reports/sr27fg09.pdf#page=169">Frozen blueberries</a> &middot; <a href="https://nutritionsource.hsph.harvard.edu/avocados/">Avocados</a></p>
 <p class="small"><b>Chicken</b><br><a href="https://www.wholefoodsmarket.com/grocery/product/B07GNLMWGF">Whole Foods chicken price</a> &middot; <a href="https://foodbuyingguide.fns.usda.gov/files/Reports/USDA_FBG_Section1_MeatsAndMeatAlternatesYieldTable.pdf#page=25">USDA chicken yield</a> &middot; <a href="https://fdc.nal.usda.gov/food-details/173625/nutrients">Roasted thigh nutrition</a></p>

@@ -8,7 +8,9 @@ Master document for Jason's personal website ("Stack"). Each section below is on
 
 ## Nutrition Stack
 
-Daily breakfast: 3 large organic brown eggs, overnight oats with 1/2 cup dry rolled oats (estimated), 6 oz Chobani non-fat Greek yogurt and 1/3 pint frozen blueberries, plus black coffee. Daily drinks and supplements: 1 L coconut water, Thorne Super EPA, 5g creatine, and one Sports Research D3 + K2 softgel (5,000 IU D3 / 100 mcg K2; daily frequency assumed).
+Daily breakfast: 3 large organic brown eggs, 1 medium navel orange (~140 g peeled), overnight oats with 1/2 cup dry rolled oats (estimated), 6 oz Chobani non-fat Greek yogurt and 1/3 pint frozen blueberries, plus black coffee. Breakfast provides about **570 calories, 39.7 g protein, 18.8 g fat and 62.6 g carbs**. Coffee is counted with drinks.
+
+Daily drinks and supplements: 1 L coconut water, Thorne Super EPA, 5g creatine, and one Sports Research D3 + K2 softgel (5,000 IU D3 / 100 mcg K2; daily frequency assumed).
 
 ### Weekly rotation
 
@@ -29,14 +31,14 @@ Each salmon meal provides about **924 calories, 58 g protein, 31 g fat and 99 g 
 
 | Day | Calories | Protein | Fat | Carbs | Cost |
 |---|---:|---:|---:|---:|---:|
-| Beef (3 days) | ~2,689 | ~180 g | ~133 g | ~194 g | ~$17.18 |
-| Ribeye (2 days) | ~2,659 | ~173 g | ~178 g | ~90 g | ~$28.50 |
-| Salmon (2 days) | ~2,481 | ~154 g | ~82 g | ~275 g | ~$19.49 |
-| **Weighted daily average** | **~2,621** | **~171 g** | **~131 g** | **~187 g** | **~$21.07** |
+| Beef (3 days) | ~2,758 | ~182 g | ~133 g | ~212 g | ~$17.73 |
+| Ribeye (2 days) | ~2,728 | ~175 g | ~179 g | ~108 g | ~$29.05 |
+| Salmon (2 days) | ~2,550 | ~156 g | ~82 g | ~293 g | ~$20.04 |
+| **Weighted daily average** | **~2,690** | **~172 g** | **~131 g** | **~205 g** | **~$21.62** |
 
-Estimated weekly cost is **~$147.52**, or **~$639/month** (52 weeks / 12). Each day includes breakfast, drinks and supplements. Assumed prices: $10 per ribeye (Jason's estimate), salmon $10.99/lb, sweet potatoes $5.66 per 6.5 lb bag (~$0.50 per pair at 130 g each before baking), eggs $7.39/24, oats $7.89/10 lb. D3 + K2 is estimated at $29.99 for 160 softgels (~$0.19 each), assuming one daily; your frequency and price may differ. Other costs are carried forward. Figures are approximate, and actual weight, cooking losses, prices and unlisted foods can change totals.
+Estimated weekly cost is **~$151.37**, or **~$656/month** (52 weeks / 12). Each day includes breakfast, drinks and supplements (~$6.78/day), including an estimated $0.55 for one navel orange. Assumed prices: $10 per ribeye (Jason's estimate), salmon $10.99/lb, sweet potatoes $5.66 per 6.5 lb bag (~$0.50 per pair at 130 g each before baking), eggs $7.39/24, oats $7.89/10 lb. D3 + K2 is estimated at $29.99 for 160 softgels (~$0.19 each), assuming one daily; your frequency and price may differ. Other costs are carried forward. Figures are approximate, and actual weight, cooking losses, prices and unlisted foods can change totals.
 
-Sources: [D3 + K2 price](https://www.costco.com/p/-/sports-research-d3--k2-160-veggie-softgels/4000025085), [ribeye price](https://app.warehouserunner.com/costco/33666-beef-ribeye-steak-boneless-per-lb), [USDA-sourced ribeye nutrition](https://getfoodfacts.com/food/beef-ribeye-steak-boneless-choice-raw-2646172), [salmon price](https://app.warehouserunner.com/costco/31668-fresh-atlantic-salmon-fillet-farm-raised-per-lb), [USDA-sourced salmon nutrition](https://www.medyzen.in/nutrition/salmon-atlantic-farmed-raw), [baked sweet potato nutrition](https://www.urmc.rochester.edu/encyclopedia/content?contentid=11508-3&contenttypeid=76), [sweet potato price](https://sameday.costco.com/store/costco/products/34123509-sweet-potatoes-6-5-lbs-6-5-lb), [eggs](https://app.warehouserunner.com/costco/427381-kirkland-signature-organic-cage-free-eggs-2-dozen-grade-aa), [oats](https://app.warehouserunner.com/costco/1736339-ks-rolled-oats-whole-grain-10-lb).
+Sources: [D3 + K2 price](https://www.costco.com/p/-/sports-research-d3--k2-160-veggie-softgels/4000025085), [ribeye price](https://app.warehouserunner.com/costco/33666-beef-ribeye-steak-boneless-per-lb), [USDA-sourced ribeye nutrition](https://getfoodfacts.com/food/beef-ribeye-steak-boneless-choice-raw-2646172), [salmon price](https://app.warehouserunner.com/costco/31668-fresh-atlantic-salmon-fillet-farm-raised-per-lb), [USDA-sourced salmon nutrition](https://www.medyzen.in/nutrition/salmon-atlantic-farmed-raw), [baked sweet potato nutrition](https://www.urmc.rochester.edu/encyclopedia/content?contentid=11508-3&contenttypeid=76), [sweet potato price](https://sameday.costco.com/store/costco/products/34123509-sweet-potatoes-6-5-lbs-6-5-lb), [eggs](https://app.warehouserunner.com/costco/427381-kirkland-signature-organic-cage-free-eggs-2-dozen-grade-aa), [oats](https://app.warehouserunner.com/costco/1736339-ks-rolled-oats-whole-grain-10-lb), [navel orange nutrition](https://www.urmc.rochester.edu/encyclopedia/content?contentid=09202-2&contenttypeid=76), [orange price](https://express.stopandshop.com/store/stop-shop-express/products/3401790-navel-orange-each).
 
 ---
 

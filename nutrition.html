@@ -34,7 +34,7 @@
   .micro th[scope=row] { position:sticky; left:0; background:white; }
   .micro th span { color:#555; font-size:0.93em; white-space:nowrap; }
   .micro .group th { background:#f5f5f5; }
-  .micro tr > :nth-child(4) { border-right:2px solid; font-weight:bold; }
+  .micro > :is(thead,tbody) > tr > :nth-child(4) { border-right:2px solid; font-weight:bold; }
   @media (max-width:1000px) {
     .nutrition { font-size:14px; }
     th, td { padding:5px 4px; }
@@ -88,6 +88,54 @@
     .nutrition td[data-label]::before { font-size:11px; }
     .nutrition :is(td,th):not([data-label]) { font-size:14px; }
     .micro { font-size:13px; }
+  }
+  /* Ingredient amounts line up with the daily average and each type of day. */
+  .micro.enhanced { table-layout:fixed; --first:25%; --average:11%; --reference:11%; --percent:9%; }
+  .micro.enhanced col:nth-child(1) { width:var(--first); }
+  .micro.enhanced col:nth-child(2) { width:var(--average); }
+  .micro.enhanced col:nth-child(3) { width:var(--reference); }
+  .micro.enhanced col:nth-child(4) { width:var(--percent); }
+  .micro.enhanced th[scope=row] { width:auto; overflow-wrap:break-word; }
+  .micro .expandable { cursor:pointer; }
+  .micro .expandable > th { padding:0; }
+  .micro .expandable:hover > *, .micro .expanded > * { background:#f0f5f4; }
+  .micro .expanded > * { font-weight:bold; }
+  .micro button {
+    display:block; position:relative; width:100%; min-height:38px; padding:7px 4px 7px 23px;
+    font:inherit; text-align:left; border:0; background:transparent; color:inherit; cursor:pointer;
+  }
+  .micro button:focus-visible { outline:2px solid #18574d; outline-offset:-3px; }
+  .micro button::before {
+    content:""; position:absolute; left:8px; top:calc(50% - 4px);
+    width:6px; height:6px; border:solid #245b53; border-width:0 2px 2px 0; transform:rotate(-45deg);
+  }
+  .micro button[aria-expanded=true]::before { transform:translateY(-2px) rotate(45deg); }
+  .micro .detail > td { padding:0; background:#fafcfb; }
+  .sources { width:100%; margin:0; table-layout:fixed; border-spacing:0; font-size:0.96em; }
+  .micro .sources :is(th,td) { border-width:0 0 1px; border-color:#d8dfdd; padding:5px 6px; }
+  .micro .sources th { background:#fafcfb; }
+  .micro .sources thead th, .micro .sources tfoot :is(td,th) { font-weight:bold; background:#edf2f0; color:#173f38; }
+  .micro .sources tfoot :is(td,th) { border:0; }
+  .micro .sources td { white-space:nowrap; }
+  .micro .sources .share { border-right:2px solid #a5b6b2; }
+  .share-value { display:flex; align-items:center; gap:8px; justify-content:flex-end; }
+  .share-value i { flex:1; background:#dfe8e5; height:5px; }
+  .share-value i::before { content:""; display:block; height:100%; width:var(--share); background:#346e62; }
+  .share-value b { font-weight:normal; min-width:3.5em; }
+  @media (max-width:879px) {
+    .micro.enhanced { --first:23%; --average:12%; --reference:12%; --percent:9%; }
+    .micro .sources :is(th,td) { padding:5px 3px; }
+    .micro button { min-height:44px; padding-left:18px; }
+    .micro button::before { left:5px; }
+  }
+  @media (max-width:644px) {
+    .micro.enhanced { --first:33cqw; --average:24cqw; --reference:24cqw; --percent:calc(19cqw - 1px); }
+    .micro button { padding-left:5px; padding-right:2px; }
+    .micro button::before { display:inline-block; position:static; margin:0 7px 2px 0; width:5px; height:5px; }
+    .micro .sources th:first-child { position:sticky; left:0; }
+    .micro .sources td { padding-inline:1px; }
+    .micro .sources td.share { padding-inline:5px; }
+    .micro .sources th span { display:inline; }
   }
 </style>
 </head>
@@ -303,6 +351,7 @@
 <h2 id="micronutrients">Daily micronutrients</h2>
 <p>The average covers 3 beef days, 3 chicken days, 4 ribeye days and 4 salmon days. Each percentage compares my average with the FDA Daily Value (DV).</p>
 <p>The totals include one daily softgel with 125 mcg of vitamin D3 and 100 mcg of vitamin K2.</p>
+<p id="breakdown-help" class="small" hidden>Select a nutrient to see each ingredient’s share of my average daily intake. Rounding can affect the totals.</p>
 <p class="scroll-note">Scroll right for the breakdown by day.</p>
 <div class="micro-wrap" role="region" aria-label="Micronutrients by day" tabindex="0">
 <table class="micro" aria-label="Daily vitamins, minerals and choline">
@@ -310,32 +359,32 @@
 <thead><tr><th scope="col">Nutrient</th><th scope="col">Daily avg.</th><th scope="col">FDA DV</th><th scope="col">% DV</th><th scope="col">Beef</th><th scope="col">Chicken</th><th scope="col">Ribeye</th><th scope="col">Salmon</th></tr></thead>
 <tbody>
 <tr class="group"><th colspan="8" scope="rowgroup">Minerals</th></tr>
-<tr><th scope="row">Calcium <span>(mg)</span></th><td>605</td><td>1,300</td><td>47%</td><td>638</td><td>606</td><td>506</td><td>680</td></tr>
-<tr><th scope="row">Iron <span>(mg)</span></th><td>17.6</td><td>18</td><td>98%</td><td>23.8</td><td>15.7</td><td>19.4</td><td>12.6</td></tr>
-<tr><th scope="row">Magnesium <span>(mg)</span></th><td>356</td><td>420</td><td>85%</td><td>358</td><td>337</td><td>278</td><td>448</td></tr>
-<tr><th scope="row">Potassium <span>(mg)</span></th><td>4,122</td><td>4,700</td><td>88%</td><td>3,965</td><td>3,301</td><td>3,659</td><td>5,317</td></tr>
-<tr><th scope="row">Sodium <span>(mg)</span></th><td>846</td><td>2,300</td><td>37%</td><td>920</td><td>950</td><td>761</td><td>798</td></tr>
-<tr><th scope="row">Phosphorus <span>(mg)</span></th><td>2,180</td><td>1,250</td><td>174%</td><td>2,279</td><td>2,115</td><td>2,026</td><td>2,310</td></tr>
-<tr><th scope="row">Zinc <span>(mg)</span></th><td>23.4</td><td>11</td><td>213%</td><td>37.1</td><td>16</td><td>32</td><td>10.1</td></tr>
-<tr><th scope="row">Copper <span>(mg)</span></th><td>1.41</td><td>0.9</td><td>156%</td><td>1.53</td><td>1.38</td><td>1.04</td><td>1.7</td></tr>
-<tr><th scope="row">Manganese <span>(mg)</span></th><td>4.17</td><td>2.3</td><td>181%</td><td>4.23</td><td>4.24</td><td>2</td><td>6.24</td></tr>
-<tr><th scope="row">Selenium <span>(mcg)</span></th><td>233</td><td>55</td><td>424%</td><td>232</td><td>232</td><td>262</td><td>206</td></tr>
+<tr data-nutrient="calcium"><th scope="row">Calcium <span>(mg)</span></th><td>605</td><td>1,300</td><td>47%</td><td>638</td><td>606</td><td>506</td><td>680</td></tr>
+<tr data-nutrient="iron"><th scope="row">Iron <span>(mg)</span></th><td>17.6</td><td>18</td><td>98%</td><td>23.8</td><td>15.7</td><td>19.4</td><td>12.6</td></tr>
+<tr data-nutrient="magnesium"><th scope="row">Magnesium <span>(mg)</span></th><td>356</td><td>420</td><td>85%</td><td>358</td><td>337</td><td>278</td><td>448</td></tr>
+<tr data-nutrient="potassium"><th scope="row">Potassium <span>(mg)</span></th><td>4,122</td><td>4,700</td><td>88%</td><td>3,965</td><td>3,301</td><td>3,659</td><td>5,317</td></tr>
+<tr data-nutrient="sodium"><th scope="row">Sodium <span>(mg)</span></th><td>846</td><td>2,300</td><td>37%</td><td>920</td><td>950</td><td>761</td><td>798</td></tr>
+<tr data-nutrient="phosphorus"><th scope="row">Phosphorus <span>(mg)</span></th><td>2,180</td><td>1,250</td><td>174%</td><td>2,279</td><td>2,115</td><td>2,026</td><td>2,310</td></tr>
+<tr data-nutrient="zinc"><th scope="row">Zinc <span>(mg)</span></th><td>23.4</td><td>11</td><td>213%</td><td>37.1</td><td>16</td><td>32</td><td>10.1</td></tr>
+<tr data-nutrient="copper"><th scope="row">Copper <span>(mg)</span></th><td>1.41</td><td>0.9</td><td>156%</td><td>1.53</td><td>1.38</td><td>1.04</td><td>1.7</td></tr>
+<tr data-nutrient="manganese"><th scope="row">Manganese <span>(mg)</span></th><td>4.17</td><td>2.3</td><td>181%</td><td>4.23</td><td>4.24</td><td>2</td><td>6.24</td></tr>
+<tr data-nutrient="selenium"><th scope="row">Selenium <span>(mcg)</span></th><td>233</td><td>55</td><td>424%</td><td>232</td><td>232</td><td>262</td><td>206</td></tr>
 </tbody>
 <tbody>
 <tr class="group"><th colspan="8" scope="rowgroup">Vitamins and choline</th></tr>
-<tr><th scope="row">Vitamin A <span>(mcg RAE)</span></th><td>2,133</td><td>900</td><td>237%</td><td>1,003</td><td>1,047</td><td>541</td><td>5,385</td></tr>
-<tr><th scope="row">Vitamin C <span>(mg)</span></th><td>131.6</td><td>90</td><td>146%</td><td>107.4</td><td>107.4</td><td>100.2</td><td>199.4</td></tr>
-<tr><th scope="row">Vitamin D <span>(mcg)</span></th><td>144.9</td><td>20</td><td>724%</td><td>131</td><td>131.7</td><td>132.2</td><td>177.9</td></tr>
-<tr><th scope="row">Vitamin E <span>(mg)</span></th><td>14.2</td><td>15</td><td>95%</td><td>12.5</td><td>12.7</td><td>8.2</td><td>22.8</td></tr>
-<tr><th scope="row">Vitamin K <span>(mcg)</span></th><td>194.9</td><td>120</td><td>162%</td><td>223.3</td><td>230.2</td><td>158.8</td><td>183.1</td></tr>
-<tr><th scope="row">Thiamin (B1) <span>(mg)</span></th><td>1.41</td><td>1.2</td><td>118%</td><td>1</td><td>1.13</td><td>1.25</td><td>2.09</td></tr>
-<tr><th scope="row">Riboflavin (B2) <span>(mg)</span></th><td>3.42</td><td>1.3</td><td>263%</td><td>3.46</td><td>3.37</td><td>3.87</td><td>3</td></tr>
-<tr><th scope="row">Niacin (B3) <span>(mg NE)</span></th><td>65.8</td><td>16</td><td>411%</td><td>57.1</td><td>56.9</td><td>65.4</td><td>79.5</td></tr>
-<tr><th scope="row">Pantothenic acid (B5) <span>(mg)</span></th><td>14</td><td>5</td><td>281%</td><td>12.9</td><td>14.6</td><td>11.7</td><td>16.9</td></tr>
-<tr><th scope="row">Vitamin B6 <span>(mg)</span></th><td>3.9</td><td>1.7</td><td>229%</td><td>3.27</td><td>3.11</td><td>3.66</td><td>5.19</td></tr>
-<tr><th scope="row">Folate (B9) <span>(mcg DFE)</span></th><td>385</td><td>400</td><td>96%</td><td>432</td><td>412</td><td>365</td><td>351</td></tr>
-<tr><th scope="row">Vitamin B12 <span>(mcg)</span></th><td>13.69</td><td>2.4</td><td>570%</td><td>15.94</td><td>5.5</td><td>14.56</td><td>17.26</td></tr>
-<tr><th scope="row">Choline <span>(mg)</span></th><td>1,194</td><td>550</td><td>217%</td><td>1,376</td><td>1,267</td><td>1,217</td><td>981</td></tr>
+<tr data-nutrient="vitamin-a"><th scope="row">Vitamin A <span>(mcg RAE)</span></th><td>2,133</td><td>900</td><td>237%</td><td>1,003</td><td>1,047</td><td>541</td><td>5,385</td></tr>
+<tr data-nutrient="vitamin-c"><th scope="row">Vitamin C <span>(mg)</span></th><td>131.6</td><td>90</td><td>146%</td><td>107.4</td><td>107.4</td><td>100.2</td><td>199.4</td></tr>
+<tr data-nutrient="vitamin-d"><th scope="row">Vitamin D <span>(mcg)</span></th><td>144.9</td><td>20</td><td>724%</td><td>131</td><td>131.7</td><td>132.2</td><td>177.9</td></tr>
+<tr data-nutrient="vitamin-e"><th scope="row">Vitamin E <span>(mg)</span></th><td>14.2</td><td>15</td><td>95%</td><td>12.5</td><td>12.7</td><td>8.2</td><td>22.8</td></tr>
+<tr data-nutrient="vitamin-k"><th scope="row">Vitamin K <span>(mcg)</span></th><td>194.9</td><td>120</td><td>162%</td><td>223.3</td><td>230.2</td><td>158.8</td><td>183.1</td></tr>
+<tr data-nutrient="thiamin-b1"><th scope="row">Thiamin (B1) <span>(mg)</span></th><td>1.41</td><td>1.2</td><td>118%</td><td>1</td><td>1.13</td><td>1.25</td><td>2.09</td></tr>
+<tr data-nutrient="riboflavin-b2"><th scope="row">Riboflavin (B2) <span>(mg)</span></th><td>3.42</td><td>1.3</td><td>263%</td><td>3.46</td><td>3.37</td><td>3.87</td><td>3</td></tr>
+<tr data-nutrient="niacin-b3"><th scope="row">Niacin (B3) <span>(mg NE)</span></th><td>65.8</td><td>16</td><td>411%</td><td>57.1</td><td>56.9</td><td>65.4</td><td>79.5</td></tr>
+<tr data-nutrient="pantothenic-acid-b5"><th scope="row">Pantothenic acid (B5) <span>(mg)</span></th><td>14</td><td>5</td><td>281%</td><td>12.9</td><td>14.6</td><td>11.7</td><td>16.9</td></tr>
+<tr data-nutrient="vitamin-b6"><th scope="row">Vitamin B6 <span>(mg)</span></th><td>3.9</td><td>1.7</td><td>229%</td><td>3.27</td><td>3.11</td><td>3.66</td><td>5.19</td></tr>
+<tr data-nutrient="folate-b9"><th scope="row">Folate (B9) <span>(mcg DFE)</span></th><td>385</td><td>400</td><td>96%</td><td>432</td><td>412</td><td>365</td><td>351</td></tr>
+<tr data-nutrient="vitamin-b12"><th scope="row">Vitamin B12 <span>(mcg)</span></th><td>13.69</td><td>2.4</td><td>570%</td><td>15.94</td><td>5.5</td><td>14.56</td><td>17.26</td></tr>
+<tr data-nutrient="choline"><th scope="row">Choline <span>(mg)</span></th><td>1,194</td><td>550</td><td>217%</td><td>1,376</td><td>1,267</td><td>1,217</td><td>981</td></tr>
 </tbody>
 </table>
 </div>
@@ -367,6 +416,164 @@
 </details>
 <hr>
 <p><a href="index.html">&larr; Back to Stack</a></p>
+
+<script>
+(() => {
+  const table = document.querySelector('.micro');
+  // The four columns follow beef, chicken, ribeye and salmon days.
+  const weights = [3, 3, 4, 4];
+  const servings = {
+    eggs:     ['Eggs', 2, 2, 2, 1],  // One serving is three eggs.
+    oats:     ['Rolled oats', 1, 1, 1, 1],
+    yogurt:   ['Greek yogurt', 1, 1, 1, 1],
+    berries:  ['Blueberries', 1, 1, 1, 1],
+    orange:   ['Navel orange', 1, 1, 1, 1],
+    coffee:   ['Coffee', 1, 1, 1, 1],
+    beef:     ['Ground beef', 2, 0, 0, 0],
+    chicken:  ['Chicken thighs', 0, 2, 0, 0],
+    steak:    ['Ribeye', 0, 0, 2, 0],
+    salmon:   ['Salmon', 0, 0, 0, 2],
+    rice:     ['Jasmine rice', 2, 2, 0, 2],
+    veg:      ['Mixed vegetables', 2, 2, 0, 2],
+    half:     ['Avocado', 2, 2, 0, 0],
+    avo:      ['Avocado', 0, 0, 1, 0],
+    oil:      ['Olive oil', 2, 2, 0, 0],
+    potatoes: ['Sweet potatoes', 0, 0, 0, 2],
+    dk:       ['D3 + K2 softgel', 1, 1, 1, 1]
+  };
+  // Decimal places and amount in one listed serving, in the units of the summary row.
+  const nutrients = {
+    'calcium': [0, {eggs: 9e+1, oats: 2e+1, yogurt: 1.9e+2, berries: 7.92, orange: 60.2, coffee: 4.74, beef: 32.25, chicken: 15.93, steak: 12.64927372314, salmon: 20.41165665, rice: 2e+1, veg: 26.35294117647, half: 9, avo: 18, oil: 0.135, potatoes: 86.64}],
+    'iron': [1, {eggs: 3, oats: 2, yogurt: 0.2, berries: 0.1782, orange: 0.182, coffee: 0.0237, beef: 5.9555, chicken: 1.9116, steak: 4.974774317975, salmon: 0.771107029, rice: 0.36, veg: 0.7905882352941, half: 0.4125, avo: 0.825, oil: 0.0756, potatoes: 1.5732}],
+    'magnesium': [0, {eggs: 18, oats: 55.2, yogurt: 18.7, berries: 4.95, orange: 15.4, coffee: 7.11, beef: 49.45, chicken: 38.94, steak: 50.65776287206, salmon: 61.23496995, rice: 16.8, veg: 24.64, half: 19.5, avo: 39, potatoes: 61.56}],
+    'potassium': [0, {eggs: 2.1e+2, oats: 1.5e+2, yogurt: 2.5e+2, berries: 53, orange: 232, coffee: 116, beef: 7.8e+2, chicken: 448, steak: 874, salmon: 823, rice: 49, veg: 198, half: 345, avo: 6.9e+2, potatoes: 1083}],
+    'sodium': [0, {eggs: 2.1e+2, yogurt: 65, berries: 1, orange: 1, coffee: 5, beef: 166, chicken: 181, steak: 129, salmon: 134, rice: 2, veg: 4e+1, half: 6, avo: 11, potatoes: 82}],
+    'phosphorus': [0, {eggs: 297, oats: 164, yogurt: 229.5, berries: 10.89, orange: 32.2, coffee: 7.11, beef: 464.4, chicken: 382.32, steak: 455.0098461562, salmon: 544.310844, rice: 60.2, veg: 57.12, half: 39, avo: 78, potatoes: 123.12}],
+    'zinc': [1, {eggs: 1.935, oats: 1.456, yogurt: 0.884, berries: 0.0693, orange: 0.112, coffee: 0.0474, beef: 13.6095, chicken: 3.0621, steak: 12.31559983596, salmon: 0.816466266, rice: 0.686, veg: 0.5488, half: 0.48, avo: 0.96, potatoes: 0.7296}],
+    'copper': [2, {eggs: 0.108, oats: 0.1564, yogurt: 0.0289, berries: 0.03267, orange: 0.0546, coffee: 0.00474, beef: 0.1849, chicken: 0.11151, steak: 0.1304361558981, salmon: 0.10205828325, rice: 0.0966, veg: 0.09296, half: 0.1425, avo: 0.285, potatoes: 0.36708}],
+    'manganese': [2, {eggs: 0.042, oats: 1.452, yogurt: 0.0153, berries: 0.14553, orange: 0.0406, coffee: 0.05451, beef: 0.0258, chicken: 0.03009, salmon: 0.02494758035, rice: 0.6608, veg: 0.42448, half: 0.1065, avo: 0.213, potatoes: 1.13316}],
+    'selenium': [0, {eggs: 46.05, oats: 11.56, yogurt: 16.49, berries: 0.099, beef: 44.505, chicken: 44.781, steak: 70.67819610294, salmon: 54.4310844, rice: 10.5, veg: 0.336, half: 0.3, avo: 0.6, potatoes: 0.456}],
+    'vitamin-a': [0, {eggs: 2.4e+2, yogurt: 1.7, berries: 1.98, orange: 16.8, beef: 6.45, chicken: 28.32, steak: 15.16699487188, salmon: 131.5417873, veg: 239.68, half: 5.25, avo: 10.5, potatoes: 2191.08}],
+    'vitamin-c': [1, {berries: 2.475, orange: 82.74, salmon: 8.845051215, veg: 3.584, half: 7.5, avo: 15, potatoes: 44.688}],
+    'vitamin-d': [1, {eggs: 3, chicken: 0.354, steak: 0.606679794875, salmon: 24.94758035, dk: 125}],
+    'vitamin-e': [1, {eggs: 1.575, oats: 0.168, yogurt: 0.017, berries: 0.4752, orange: 0.21, coffee: 0.0237, beef: 0.2795, chicken: 0.3363, steak: 0.5156778256438, salmon: 8.0512645675, rice: 0.056, veg: 0.4256, half: 1.5525, avo: 3.105, oil: 1.93725, potatoes: 1.6188}],
+    'vitamin-k': [1, {eggs: 0.45, oats: 0.8, berries: 16.236, coffee: 0.237, beef: 2.365, chicken: 5.841, steak: 4.550098461562, salmon: 1.133980925, veg: 26.32, half: 15.75, avo: 31.5, oil: 8.127, potatoes: 5.244, dk: 1e+2}],
+    'thiamin-b1': [2, {eggs: 0.06, oats: 0.184, yogurt: 0.0391, berries: 0.03168, orange: 0.0952, coffee: 0.03318, beef: 0.09245, chicken: 0.15576, steak: 0.3245736902581, salmon: 0.46946810295, rice: 0.028, veg: 0.07952, half: 0.05025, avo: 0.1005, potatoes: 0.24396}],
+    'riboflavin-b2': [2, {eggs: 0.6855, oats: 0.062, yogurt: 0.4726, berries: 0.03663, orange: 0.0714, coffee: 0.18012, beef: 0.38055, chicken: 0.3363, steak: 0.7401493497475, salmon: 0.35153408675, rice: 0.0182, veg: 0.1344, half: 0.0975, avo: 0.195, potatoes: 0.24168}],
+    'niacin-b3': [1, {eggs: 4.2875, oats: 1.663333333333, yogurt: 1.2036, berries: 0.5478, orange: 0.805, coffee: 0.45267, beef: 17.54471666667, chicken: 17.41503, steak: 24.45627366440, salmon: 27.56783227403, rice: 1.283333333333, veg: 1.494453333333, half: 1.616, avo: 3.232, potatoes: 4.91036}],
+    'pantothenic-acid-b5': [1, {eggs: 2.2995, oats: 0.448, yogurt: 0.5627, berries: 0.12375, orange: 0.3654, coffee: 0.60198, beef: 1.3674, chicken: 2.17179, steak: 1.437831113854, salmon: 3.50853698195, rice: 0.546, veg: 0.16912, half: 1.04175, avo: 2.0835, potatoes: 2.01552}],
+    'vitamin-b6': [2, {eggs: 0.255, oats: 0.04, yogurt: 0.1071, berries: 0.05841, orange: 0.1106, coffee: 0.00237, beef: 0.81485, chicken: 0.73278, steak: 1.225493185648, salmon: 1.4424237366, rice: 0.1302, veg: 0.08288, half: 0.19275, avo: 0.3855, potatoes: 0.65208}],
+    'folate-b9': [0, {eggs: 70.5, oats: 12.8, yogurt: 11.9, berries: 6.93, orange: 47.6, coffee: 4.74, beef: 17.2, chicken: 7.08, steak: 9.100196923125, salmon: 58.9670081, rice: 4.2, veg: 21.28, half: 60.75, avo: 121.5, potatoes: 13.68}],
+    'vitamin-b12': [2, {eggs: 1.335, yogurt: 1.275, beef: 5.9985, chicken: 0.7788, steak: 5.308448205156, salmon: 7.3255167755}],
+    'choline': [0, {eggs: 440.7, oats: 16.16, yogurt: 25.67, berries: 5.049, orange: 11.76, coffee: 6.162, beef: 174.15, chicken: 119.652, steak: 124.6726978468, salmon: 178.035005225, rice: 2.94, veg: 26.992, half: 10.65, avo: 21.3, oil: 0.0405, potatoes: 29.868}]
+  };
+
+  const days = weights.reduce((sum, x) => sum + x, 0);
+  function breakdown(profile) {
+    const amounts = new Map();
+    for (const [key, amount] of Object.entries(profile)) {
+      const [name, ...counts] = servings[key];
+      if (!amounts.has(name)) amounts.set(name, [0, 0, 0, 0]);
+      const values = amounts.get(name);
+      counts.forEach((count, i) => { values[i] += count * amount; });
+    }
+    return Array.from(amounts, ([name, values]) => ({
+      name, values, average: values.reduce((sum, x, i) => sum + x * weights[i], 0) / days
+    })).sort((a, b) => b.average - a.average);
+  }
+
+  function cell(row, text, scope) {
+    const el = document.createElement(scope ? 'th' : 'td');
+    if (scope) el.scope = scope;
+    el.textContent = text;
+    row.append(el);
+    return el;
+  }
+
+  function showSources(summary, name, unit) {
+    const [digits, amounts] = nutrients[summary.dataset.nutrient];
+    const items = breakdown(amounts);
+    const total = items.reduce((sum, item) => sum + item.average, 0);
+    const number = new Intl.NumberFormat('en-US', {maximumFractionDigits: digits});
+    const threshold = 10 ** -digits;
+    function amount(x) {
+      if (x === 0) return '—';
+      return x < threshold ? '<' + number.format(threshold) : number.format(x);
+    }
+    const detail = document.createElement('table');
+    detail.className = 'sources';
+    detail.setAttribute('aria-label', name + ' by ingredient in ' + unit);
+    detail.append(table.querySelector('colgroup').cloneNode(true));
+    const head = detail.createTHead().insertRow();
+    cell(head, 'Ingredient (' + unit + ')', 'col');
+    cell(head, 'Daily avg.', 'col');
+    const share = cell(head, 'Share of intake', 'col');
+    share.colSpan = 2;
+    share.className = 'share';
+    const dayNames = Array.from(table.tHead.rows[0].cells).slice(4);
+    for (const day of dayNames) cell(head, day.textContent, 'col');
+
+    const body = detail.createTBody();
+    for (const item of items) {
+      const row = body.insertRow();
+      cell(row, item.name, 'row');
+      cell(row, amount(item.average));
+      const fraction = item.average / total * 100;
+      const part = cell(row, '');
+      part.className = 'share';
+      part.colSpan = 2;
+      const value = document.createElement('div');
+      value.className = 'share-value';
+      const bar = document.createElement('i');
+      bar.setAttribute('aria-hidden', 'true');
+      bar.style.setProperty('--share', fraction + '%');
+      const label = document.createElement('b');
+      label.textContent = fraction < 0.1 ? '<0.1%' : fraction.toFixed(1) + '%';
+      value.append(bar, label);
+      part.append(value);
+      for (const x of item.values) cell(row, amount(x));
+    }
+    const footer = detail.createTFoot().insertRow();
+    cell(footer, 'Total', 'row');
+    cell(footer, summary.cells[1].textContent);
+    const all = cell(footer, '100%');
+    all.colSpan = 2;
+    all.className = 'share';
+    for (const day of Array.from(summary.cells).slice(4)) cell(footer, day.textContent);
+    return detail;
+  }
+
+  for (const row of table.querySelectorAll('tr[data-nutrient]')) {
+    const heading = row.cells[0];
+    const name = heading.firstChild.textContent.trim();
+    const unit = heading.querySelector('span').textContent.slice(1, -1);
+    const detail = document.createElement('tr');
+    detail.id = 'sources-' + row.dataset.nutrient;
+    detail.className = 'detail';
+    detail.hidden = true;
+    const panel = detail.insertCell();
+    panel.colSpan = row.cells.length;
+    row.after(detail);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-controls', detail.id);
+    button.append(...heading.childNodes);
+    heading.append(button);
+    row.className = 'expandable';
+    row.addEventListener('click', event => {
+      if (!button.contains(event.target) && !window.getSelection().isCollapsed) return;
+      if (!panel.firstChild) panel.append(showSources(row, name, unit));
+      detail.hidden = !detail.hidden;
+      row.classList.toggle('expanded', !detail.hidden);
+      button.setAttribute('aria-expanded', String(!detail.hidden));
+    });
+  }
+  table.classList.add('enhanced');
+  document.getElementById('breakdown-help').hidden = false;
+})();
+</script>
 
 </body>
 </html>
